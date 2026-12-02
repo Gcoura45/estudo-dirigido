@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Quiz dos estudos dirigidos VI, VII e VIII de Anatomia (BAN 210): questões em ordem aleatória, com explicação de cada resposta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gcoura45.github.io/estudo-dirigido/">
+<meta property="og:title" content="Estudo Dirigido BAN 210">
+<meta property="og:description" content="Quiz dos estudos dirigidos VI, VII e VIII de Anatomia (BAN 210): questões em ordem aleatória, com explicação de cada resposta.">
+<meta property="og:image" content="https://gcoura45.github.io/estudo-dirigido/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1417'/%3E%3Cpath d='M3 18h7l3-9 4 15 3-9h9' fill='none' stroke='%239fd3e8' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<title>Estudo Dirigido BAN 210</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one film card on a lit X-ray viewer; an ECG strip on top beats once per answer (concept suggested by Gemini via Antigravity) */
+:root {
+  color-scheme: dark;
+  --room: #0e1417;        /* dark reading room */
+  --glow: #9fd3e8;        /* lightbox backlight */
+  --film: #dfeaf0;        /* film card */
+  --ink: #142027;
+  --muted: #5d7280;
+  --bone: #c9a75a;        /* label tape */
+  --pulse: #2fb27e;       /* correct: synaptic green */
+  --artery: #d8453f;      /* wrong: arterial red */
+  --vein: #2b5b84;
+  --f-display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0; color: var(--film); font: 16px/1.5 var(--f-body);
+  background:
+    radial-gradient(90% 60% at 50% 38%, color-mix(in srgb, var(--glow) 16%, transparent), transparent 70%),
+    repeating-linear-gradient(90deg, #ffffff05 0 1px, transparent 1px 64px),
+    var(--room);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 40px;
+}
+.wrap { max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+
+header { display: grid; gap: 4px; }
+.eyebrow { font: 500 .72rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--glow); opacity: .85; }
+h1 { margin: 0; font: 700 clamp(1.8rem, 7vw, 2.6rem)/1 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--glow); text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 60%, transparent); }
+.sub { margin: 0; color: #a9bcc6; font-size: .95rem; max-width: 60ch; }
+
+/* ECG strip */
+.ecg { background: #071013; border: 1px solid #1f3038; border-radius: 10px; padding: 8px 10px; position: relative;
+  background-image: linear-gradient(#123 1px, transparent 1px), linear-gradient(90deg, #123 1px, transparent 1px); background-size: 12px 12px; }
+.ecg svg { display: block; width: 100%; height: 54px; overflow: visible; }
+.ecg .base { stroke: #2a4650; stroke-width: 1.5; fill: none; }
+.ecg .beat { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw .7s ease forwards; }
+.ecg .beat.ok { stroke: var(--pulse); filter: drop-shadow(0 0 4px var(--pulse)); }
+.ecg .beat.no { stroke: var(--artery); filter: drop-shadow(0 0 4px var(--artery)); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.ecg .read { position: absolute; right: 10px; top: 6px; font: 500 .72rem var(--f-mono); color: var(--pulse); font-variant-numeric: tabular-nums; }
+
+/* film card on the viewer */
+.viewer { border-radius: 16px; padding: 14px; background: linear-gradient(180deg, #cfe8f2, #a9d4e6);
+  box-shadow: 0 0 0 1px #ffffff30 inset, 0 0 60px -10px color-mix(in srgb, var(--glow) 70%, transparent), 0 20px 50px -20px #000; }
+.card { position: relative; background: var(--film); color: var(--ink); border-radius: 10px; padding: 22px 18px 18px; display: grid; gap: 14px;
+  box-shadow: 0 1px 0 #fff inset, 0 6px 16px -10px #0007; }
+.card::before { /* faint rib-cage watermark, like the film's ghost image */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .09;
+  background: repeating-radial-gradient(ellipse 120% 60% at 50% 120%, transparent 0 18px, var(--vein) 18px 21px); }
+.tape { justify-self: start; font: 500 .72rem/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; background: var(--bone); color: #2b2210;
+  padding: 6px 10px; border-radius: 3px; transform: rotate(-2deg); box-shadow: 0 2px 4px #0003; }
+.num { position: absolute; right: 16px; top: 16px; font: 500 .75rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.stmt { margin: 0; font: 600 clamp(1.1rem, 4.6vw, 1.35rem)/1.35 var(--f-display); text-wrap: pretty; position: relative; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; }
+.choice { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 14px 8px; display: grid; gap: 2px; justify-items: center;
+  font: 700 1.6rem/1 var(--f-display); box-shadow: 0 4px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+.choice small { font: 500 .72rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.choice:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.choice:disabled { cursor: default; opacity: .55; }
+.choice.right { opacity: 1; background: color-mix(in srgb, var(--pulse) 22%, #fff); border-color: var(--pulse); box-shadow: 0 4px 0 var(--pulse); }
+.choice.wrong { opacity: 1; background: color-mix(in srgb, var(--artery) 18%, #fff); border-color: var(--artery); box-shadow: 0 4px 0 var(--artery); }
+.card.hit { animation: beat .6s ease; }
+.card.miss { animation: flinch .3s ease; }
+@keyframes beat { 30% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--pulse) 45%, transparent); transform: scale(1.015); } }
+@keyframes flinch { 25%, 75% { transform: translateX(-7px); } 50% { transform: translateX(7px); } }
+.why { position: relative; border-left: 4px solid var(--muted); padding: 8px 12px; background: #ffffffaa; border-radius: 0 8px 8px 0; font-size: .95rem; }
+.why b { display: block; font-family: var(--f-display); }
+.why.ok { border-color: var(--pulse); } .why.no { border-color: var(--artery); }
+.next { justify-self: end; border: 0; background: var(--ink); color: var(--film); border-radius: 999px; padding: 12px 22px; font-weight: 600; }
+.hint { margin: 0; text-align: center; color: #8aa1ad; font-size: .8rem; }
+kbd { font: 500 .78rem var(--f-mono); background: #ffffff18; border-radius: 4px; padding: 1px 5px; }
+
+/* result report */
+.report { display: grid; gap: 12px; }
+.score { font: 700 clamp(3rem, 16vw, 5rem)/1 var(--f-display); color: var(--glow); text-shadow: 0 0 24px color-mix(in srgb, var(--glow) 50%, transparent); font-variant-numeric: tabular-nums; }
+.verdict { margin: 0; font: 600 1.15rem var(--f-display); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.list li { background: #ffffff0d; border: 1px solid #ffffff1a; border-left: 4px solid var(--pulse); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; font-size: .92rem; }
+.list li.no { border-left-color: var(--artery); }
+.list li span { font: 500 .72rem var(--f-mono); color: #8aa1ad; letter-spacing: .06em; text-transform: uppercase; }
+.again { justify-self: start; border: 0; background: var(--glow); color: var(--ink); border-radius: 999px; padding: 12px 22px; font-weight: 700; box-shadow: 0 0 24px -6px var(--glow); }
+/* home: one lightbox film per study guide */
+.subjects { display: grid; gap: 12px; }
+.subject { text-align: left; border: 0; border-radius: 14px; padding: 4px; background: linear-gradient(180deg, #cfe8f2, #a9d4e6);
+  box-shadow: 0 0 40px -14px color-mix(in srgb, var(--glow) 80%, transparent); transition: transform .15s; }
+.subject:hover { transform: translateY(-2px); }
+.subject .film { background: var(--film); color: var(--ink); border-radius: 10px; padding: 16px; display: grid; gap: 6px; border-left: 6px solid var(--sys); position: relative; }
+.subject .tape { background: var(--sys); color: #fff; }
+.subject h2 { margin: 0; font: 700 1.35rem/1.15 var(--f-display); }
+.subject p { margin: 0; color: var(--muted); font-size: .9rem; }
+.subject .best { position: absolute; right: 14px; top: 14px; font: 500 .75rem var(--f-mono); color: var(--muted); }
+.side { border: 1px dashed #ffffff40; background: #ffffff08; color: var(--film); border-radius: 12px; padding: 14px 16px; text-align: left; display: grid; gap: 2px; }
+.side b { font-family: var(--f-display); } .side small { color: #a9bcc6; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.back { border: 1px solid #ffffff40; background: none; border-radius: 999px; padding: 8px 16px; }
+.pts { font: 500 .85rem var(--f-mono); color: var(--pulse); font-variant-numeric: tabular-nums; }
+
+/* guide questions */
+.qlist { display: grid; gap: 16px; }
+.qcard { gap: 12px; }
+.qcard .stmt { font-size: 1.08rem; }
+.opts { display: grid; gap: 8px; position: relative; }
+.opt { text-align: left; border: 1.5px solid #9fb4bf; background: #fff; border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; color: var(--ink); }
+.opt .k { font: 700 .85rem/1.3 var(--f-mono); flex: none; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--pulse); background: color-mix(in srgb, var(--pulse) 16%, #fff); }
+.opt.wrong { border-color: var(--artery); background: color-mix(in srgb, var(--artery) 14%, #fff); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
+.legend span { font: 500 .78rem var(--f-mono); background: #fff; border: 1px solid #9fb4bf; border-radius: 6px; padding: 4px 8px; }
+.rows { display: grid; gap: 8px; position: relative; }
+.row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: #fff; border: 1.5px solid #c4d3da; border-radius: 10px; padding: 8px 10px; }
+.row.right { border-color: var(--pulse); } .row.wrong { border-color: var(--artery); }
+.row select { font: 600 .95rem var(--f-mono); padding: 6px; border-radius: 8px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); }
+.row .fix, .opt .fix { display: block; font-size: .85rem; margin-top: 4px; color: var(--artery); line-height: 1.4; }
+.row .fix.ok, .opt .fix.ok { color: #1d8a5f; }
+.vf2 { display: flex; gap: 6px; }
+.vf2 button { border: 1.5px solid var(--ink); background: #fff; color: var(--ink); border-radius: 8px; width: 40px; padding: 6px 0; font: 700 1rem var(--f-display); }
+.vf2 button[aria-pressed="true"] { background: var(--ink); color: var(--film); }
+.fill { line-height: 2.1; position: relative; margin: 0; }
+.fill select { font: 600 .85rem var(--f-body); padding: 3px 4px; border-radius: 6px; border: 1.5px solid var(--vein); background: #fff; color: var(--ink); max-width: 100%; }
+.fill select.right { border-color: var(--pulse); background: color-mix(in srgb, var(--pulse) 16%, #fff); }
+.fill select.wrong { border-color: var(--artery); background: color-mix(in srgb, var(--artery) 14%, #fff); }
+.fill .fix { font-size: .8rem; color: var(--artery); font-weight: 600; }
+.check { justify-self: start; border: 0; background: var(--ink); color: var(--film); border-radius: 999px; padding: 10px 20px; font-weight: 600; position: relative; }
+textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid #9fb4bf; border-radius: 10px; padding: 10px; position: relative; }
+.model { position: relative; border-left: 4px solid var(--vein); background: #ffffffcc; border-radius: 0 8px 8px 0; padding: 10px 12px; font-size: .95rem; }
+.model b { display: block; font-family: var(--f-display); }
+@media (prefers-reduced-motion: reduce) { .card.hit, .card.miss { animation: none; } .ecg .beat { animation: none; stroke-dashoffset: 0; } }
+.byline { font: 500 .8rem/1.2 var(--f-mono); color: var(--muted); }
+.rainbow { font-weight: 800; letter-spacing: .04em; background: linear-gradient(90deg, #ff3b3b, #ff9f1a, #ffe14d, #3fc28f, #3bb4ff, #8b5cf6, #ff4fd8, #ff3b3b) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: rainbow 3s linear infinite;
+  filter: drop-shadow(0 0 6px #ff9f1a66) drop-shadow(0 0 10px #8b5cf655); }
+@keyframes rainbow { to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) { .rainbow { animation: none; } }
+</style>
+
+<main class="wrap">
+  <header>
+    <span class="eyebrow">BAN 210 · Anatomia Humana</span>
+    <h1>Estudos <em>dirigidos</em></h1>
+    <span class="byline">criado por <span class="rainbow">GCOURA45</span></span>
+    <p class="sub" id="sub">Escolha um estudo dirigido. As questões são as mesmas dos PDFs, com gabarito e respostas-modelo.</p>
+  </header>
+  <div class="ecg" aria-hidden="true"><svg id="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="base" d="M0 34H1200"/></svg><span class="read" id="bpm"></span></div>
+  <section id="app" aria-live="polite"></section>
+</main>
+
+<script src="eds.js" charset="utf-8"></script>
+<script>
+(function () {
+  const EDS = window.EDS;
+  const app = document.getElementById("app"), ecg = document.getElementById("ecg"), bpm = document.getElementById("bpm"), sub = document.getElementById("sub");
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const L = "abcde";
+  const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  // ---- ECG strip: one heartbeat per answered question
+  function clearBeats() { ecg.querySelectorAll(".beat").forEach(b => b.remove()); bpm.textContent = ""; }
+  function beat(k, n, ok) {
+    const w = 1200 / n, x = k * w;
+    const d = ok
+      ? `M${x} 34h${w * .25}l${w * .06} -6l${w * .06} 6h${w * .06}l${w * .05} 8l${w * .07} -38l${w * .07} 46l${w * .05} -16h${w * .1}q${w * .06} -10 ${w * .12} 0h${w * .05}`
+      : `M${x} 34h${w * .3}l${w * .08} 14l${w * .08} -22l${w * .08} 20l${w * .08} -12h${w * .38}`;
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d); p.setAttribute("class", "beat " + (ok ? "ok" : "no")); ecg.appendChild(p);
+  }
+
+  // ---- points of an objective question
+  const total = q => q.t === "mc" ? 1 : q.t === "match" ? q.rows.length : q.t === "vf" ? q.items.length : q.t === "fill" ? q.a.length : 0;
+  function scored(q, ans) {
+    if (q.t === "mc") return ans.pick === q.a ? 1 : 0;
+    if (q.t === "match") return q.rows.filter((r, k) => +ans.v[k] === r[1]).length;
+    if (q.t === "vf") return q.items.filter((it, k) => ans.v[k] === it[1]).length;
+    if (q.t === "fill") return q.a.filter((n, k) => +ans.v[k] === n).length;
+    return 0;
+  }
+
+  let ed = null, S = null, order = [], pos = 0;  // current guide, its answers, the shuffled question order and where we are
+
+  function home() {
+    ed = null; clearBeats();
+    sub.textContent = "Escolha um estudo dirigido. As questões são as mesmas dos PDFs, com gabarito e explicação de cada item.";
+    app.innerHTML = `<div class="subjects">${EDS.map((e, i) => {
+        const b = store.get("ed-best:" + e.id), max = e.qs.reduce((s, q) => s + total(q), 0);
+        return `<button class="subject" data-i="${i}" style="--sys:${e.color}"><div class="film">
+          <span class="tape">${esc(e.tag)}</span>${b !== null ? `<span class="best">recorde ${b}/${max}</span>` : ""}
+          <h2>${esc(e.title)}</h2><p>${e.qs.length} questões em ordem aleatória · alternativas, colunas, V ou F, lacunas e dissertativas</p></div></button>`; }).join("")}
+      </div>
+      <button class="subject" id="all" style="--sys:#2fb27e"><div class="film"><span class="tape">Tudo junto</span>${(b => b !== null ? `<span class="best">recorde ${b}/69</span>` : "")(store.get("ed-best:all"))}
+        <h2>ED VI, VII e VIII</h2><p>As 30 questões dos três estudos dirigidos misturadas</p></div></button>
+      <button class="side" id="vf"><b>Revisão rápida: verdadeiro ou falso</b><small>12 afirmações misturadas dos três estudos dirigidos</small></button>`;
+    app.querySelectorAll(".subject[data-i]").forEach(b => b.onclick = () => openEd(+b.dataset.i));
+    document.getElementById("vf").onclick = vfGame;
+    document.getElementById("all").onclick = () => openEd("all");
+    window.scrollTo({ top: 0 });
+  }
+
+  // every visit is a new round: fresh answers, questions shuffled, shown one at a time
+  function openEd(i) {
+    ed = i === "all"
+      ? { id: "all", tag: "Tudo junto", title: "ED VI, VII e VIII", color: "#2fb27e", src: "all",
+          qs: EDS.flatMap(e => e.qs.map((q, k) => Object.assign({}, q, { _e: e, _n: k + 1 }))) }
+      : Object.assign({ src: i }, EDS[i]);
+    S = ed.qs.map(() => ({ done: false, v: [], pick: null, open: false, text: "" }));
+    order = shuffle(ed.qs.map((_, k) => k)); pos = 0;
+    sub.textContent = `${ed.tag} · ${ed.title}. Questões em ordem aleatória, uma de cada vez.`;
+    renderEd(); window.scrollTo({ top: 0 });
+  }
+
+  function tally() {
+    const obj = order.filter(k => total(ed.qs[k]));
+    return { obj, max: obj.reduce((s, k) => s + total(ed.qs[k]), 0), got: obj.reduce((s, k) => s + (S[k].done ? scored(ed.qs[k], S[k]) : 0), 0) };
+  }
+
+  function renderEd() {
+    const { obj, max, got } = tally();
+    clearBeats(); obj.forEach((k, j) => S[k].done && beat(j, obj.length, scored(ed.qs[k], S[k]) === total(ed.qs[k])));
+    bpm.textContent = `${got}/${max} pontos`;
+    if (pos >= order.length) return reportEd(obj, max, got);
+    const k = order[pos], q = ed.qs[k], ready = !total(q) || S[k].done, last = pos + 1 === order.length;
+    app.innerHTML = `<div class="top"><button class="back" id="back">← Estudos dirigidos</button><span class="pts">${pos + 1} / ${order.length} · ${got}/${max} pontos</span></div>
+      <div class="viewer"><article class="card qcard" data-k="${k}">
+        <span class="tape" style="background:${q._e ? q._e.color : ed.color};color:#fff">${q._e ? q._e.tag + " · " : ""}Questão ${q._n || k + 1} do PDF</span>${body(q, S[k], k)}
+        ${ready ? `<button class="next" id="next">${last ? "Ver resultado" : q.t === "essay" && !S[k].open ? "Pular" : "Próxima"}</button>` : ""}</article></div>`;
+    document.getElementById("back").onclick = home;
+    const nx = document.getElementById("next"); if (nx) nx.onclick = () => { pos++; renderEd(); window.scrollTo({ top: 0 }); };
+    wire();
+  }
+
+  function reportEd(obj, max, got) {
+    const b = store.get("ed-best:" + ed.id); if (b === null || got > b) store.set("ed-best:" + ed.id, got);
+    const pct = max ? Math.round(got / max * 100) : 0;
+    const verdict = pct === 100 ? "Ritmo sinusal perfeito." : pct >= 75 ? "Ritmo estável. Revise o que ficou vermelho." : pct >= 50 ? "Arritmia leve: vale reler os estudos dirigidos." : "Parada! Volte aos estudos dirigidos e tente de novo.";
+    app.innerHTML = `<section class="report"><span class="eyebrow">Laudo · ${esc(ed.tag)}</span><div class="score">${pct}%</div>
+      <p class="verdict">${got} de ${max} pontos. ${verdict}</p>
+      <ol class="list">${order.map(k => { const q = ed.qs[k], t = total(q), g = t ? scored(q, S[k]) : 0;
+        return `<li class="${t && g < t ? "no" : ""}"><span>${q._e ? esc(q._e.tag) + " · " : ""}Questão ${q._n || k + 1}${t ? ` · ${g}/${t}` : " · dissertativa"}</span>${esc(q.q)}</li>`; }).join("")}</ol>
+      <div class="top"><button class="again" id="again">Nova rodada</button><button class="back" id="back">← Estudos dirigidos</button></div></section>`;
+    document.getElementById("again").onclick = () => openEd(ed.src);
+    document.getElementById("back").onclick = home;
+    window.scrollTo({ top: 0 });
+  }
+
+  function body(q, a, k) {
+    const head = `<p class="stmt">${esc(q.q)}</p>`;
+    if (q.t === "mc") return head + `<div class="opts">${q.o.map((o, j) => {
+        const cls = !a.done ? "" : j === q.a ? "right" : j === a.pick ? "wrong" : "";
+        return `<button class="opt ${cls}" data-mc="${j}" ${a.done ? "disabled" : ""}><span class="k">${L[j]})</span><span>${esc(o)}${a.done ? `<span class="fix ${j === q.a ? "ok" : ""}">${j === a.pick ? "Sua escolha · " : ""}${esc(q.x[j])}</span>` : ""}</span></button>`; }).join("")}</div>
+      ${a.done ? `<div class="why ${a.pick === q.a ? "ok" : "no"}"><b>${a.pick === q.a ? "Acertou." : "Errou. A resposta é a " + L[q.a] + ")."}</b>Leia abaixo de cada alternativa por que ela está certa ou errada.</div>` : ""}`;
+    if (q.t === "match") return head + `<div class="legend">${q.cols.map((c, j) => `<span>${j + 1}) ${esc(c)}</span>`).join("")}</div>
+      <div class="rows">${q.rows.map((r, j) => {
+        const ok = +a.v[j] === r[1];
+        return `<div class="row ${a.done ? (ok ? "right" : "wrong") : ""}"><select id="m${k}-${j}" data-row="${j}" aria-label="Número da linha ${j + 1}" ${a.done ? "disabled" : ""}>
+          <option value="">–</option>${q.cols.map((c, n) => `<option value="${n + 1}" ${+a.v[j] === n + 1 ? "selected" : ""}>${n + 1}</option>`).join("")}</select>
+          <span>${esc(r[0])}${a.done ? `<span class="fix ${ok ? "ok" : ""}">${ok ? "Certo. " : "Errado: é " + r[1] + ") " + esc(q.cols[r[1] - 1]) + ". "}${esc(r[2])}</span>` : ""}</span></div>`; }).join("")}</div>
+      ${a.done ? "" : `<button class="check" data-check="${k}">Conferir</button>`}`;
+    if (q.t === "vf") return head + `<div class="rows">${q.items.map((it, j) => {
+        const ok = a.v[j] === it[1];
+        return `<div class="row ${a.done ? (ok ? "right" : "wrong") : ""}"><div class="vf2" role="group" aria-label="Item ${j + 1}">
+            <button data-vf="${j}" data-val="1" aria-pressed="${a.v[j] === true}" ${a.done ? "disabled" : ""}>V</button>
+            <button data-vf="${j}" data-val="0" aria-pressed="${a.v[j] === false}" ${a.done ? "disabled" : ""}>F</button></div>
+          <span>${esc(it[0])}${a.done ? `<span class="fix ${ok ? "ok" : ""}">${ok ? "Certo" : "Errado"} · é ${it[1] ? "verdadeiro" : "falso"}. ${esc(it[2])}</span>` : ""}</span></div>`; }).join("")}</div>
+      ${a.done ? "" : `<button class="check" data-check="${k}">Conferir</button>`}`;
+    if (q.t === "fill") { let n = -1;
+      const txt = esc(q.text).replace(/__/g, () => { n++; const ok = +a.v[n] === q.a[n];
+        return `<select id="f${k}-${n}" data-blank="${n}" aria-label="Lacuna ${n + 1}" class="${a.done ? (ok ? "right" : "wrong") : ""}" ${a.done ? "disabled" : ""}><option value="">( ${n + 1} )</option>${q.bank.map((b, i) => `<option value="${i + 1}" ${+a.v[n] === i + 1 ? "selected" : ""}>${i + 1} - ${esc(b)}</option>`).join("")}</select>${a.done && !ok ? ` <span class="fix">→ ${esc(q.bank[q.a[n] - 1])}</span>` : ""}`; });
+      return head + `<div class="legend">${q.bank.map((b, i) => `<span>${i + 1} - ${esc(b)}</span>`).join("")}</div><p class="fill">${txt}</p>
+        ${a.done ? `<div class="rows">${q.a.map((n, j) => { const ok = +a.v[j] === n;
+          return `<div class="row ${ok ? "right" : "wrong"}"><b>(${j + 1})</b><span>${esc(q.bank[n - 1])}<span class="fix ${ok ? "ok" : ""}">${ok ? "Certo. " : "Você marcou " + (a.v[j] ? esc(q.bank[a.v[j] - 1]) : "nada") + ". "}${esc(q.x[j])}</span></span></div>`; }).join("")}</div>`
+          : `<button class="check" data-check="${k}">Conferir</button>`}`; }
+    return head + `<textarea id="e${k}" data-essay="${k}" placeholder="Escreva sua resposta (fica só nesta página)">${esc(a.text)}</textarea>
+      ${a.open ? `<div class="model"><b>Resposta-modelo</b>${esc(q.r)}</div>` : `<button class="check" data-model="${k}">Ver resposta-modelo</button>`}`;
+  }
+
+  function wire() {
+    const card = el => +el.closest(".qcard").dataset.k;
+    app.querySelectorAll("[data-mc]").forEach(b => b.onclick = () => { const k = card(b); S[k].pick = +b.dataset.mc; S[k].done = true; renderKeep(k); });
+    app.querySelectorAll("[data-row]").forEach(s => s.onchange = () => { S[card(s)].v[+s.dataset.row] = s.value; });
+    app.querySelectorAll("[data-blank]").forEach(s => s.onchange = () => { S[card(s)].v[+s.dataset.blank] = s.value; });
+    app.querySelectorAll("[data-vf]").forEach(b => b.onclick = () => { const k = card(b); S[k].v[+b.dataset.vf] = b.dataset.val === "1"; renderKeep(k); });
+    app.querySelectorAll("[data-check]").forEach(b => b.onclick = () => { S[+b.dataset.check].done = true; renderKeep(+b.dataset.check); });
+    app.querySelectorAll("[data-model]").forEach(b => b.onclick = () => { S[+b.dataset.model].open = true; renderKeep(+b.dataset.model); });
+    app.querySelectorAll("[data-essay]").forEach(t => t.oninput = () => { S[+t.dataset.essay].text = t.value; });
+  }
+  // re-render but keep the reader where they were, and flash the card once it is checked
+  function renderKeep(k) {
+    const y = window.scrollY; renderEd(); window.scrollTo({ top: y });
+    const c = app.querySelector(`.qcard[data-k="${k}"]`), q = ed.qs[k];
+    if (c && S[k].done && total(q)) c.classList.add(scored(q, S[k]) === total(q) ? "hit" : "miss");
+  }
+
+  // ---- quick true/false review (mixes the V/F items of the three guides)
+  function vfGame() {
+    const pool = EDS.flatMap(e => e.qs.filter(q => q.t === "vf").flatMap(q => q.items.map(it => ({ s: e.tag + " · " + e.title, t: it[0], a: it[1], w: it[2] }))));
+    const QS = shuffle(pool).slice(0, 12);
+    let i = 0; const picks = [];
+    clearBeats(); sub.textContent = "12 afirmações sorteadas dos itens de V ou F dos três estudos dirigidos. Cada resposta bate no eletro.";
+    function render() {
+      bpm.textContent = picks.length ? `${picks.filter(p => p.ok).length}/${picks.length} certas` : "";
+      if (i >= QS.length) return report();
+      const q = QS[i], done = picks.length > i, p = picks[i];
+      const cls = v => !done ? "" : v === q.a ? "right" : v === p.v ? "wrong" : "";
+      app.innerHTML = `<div class="top"><button class="back" id="back">← Estudos dirigidos</button></div><div class="viewer"><article class="card${done ? (p.ok ? " hit" : " miss") : ""}">
+          <span class="tape">${esc(q.s)}</span><span class="num">${String(i + 1).padStart(2, "0")} / ${QS.length}</span>
+          <p class="stmt" id="stmt">${esc(q.t)}</p>
+          <div class="choices" role="group" aria-labelledby="stmt">
+            <button class="choice ${cls(true)}" data-v="1" ${done ? "disabled" : ""}>V<small>verdadeiro</small></button>
+            <button class="choice ${cls(false)}" data-v="0" ${done ? "disabled" : ""}>F<small>falso</small></button></div>
+          ${done ? `<div class="why ${p.ok ? "ok" : "no"}" role="status"><b>${p.ok ? "Acertou." : "Errou."}</b>${q.a ? "É verdadeiro. " : "É falso. "}${esc(q.w)}</div>
+            <button class="next" id="next">${i + 1 < QS.length ? "Próxima" : "Ver resultado"}</button>` : ""}
+        </article></div><p class="hint">Atalhos: <kbd>V</kbd> ou <kbd>F</kbd> respondem, <kbd>Enter</kbd> passa.</p>`;
+      document.getElementById("back").onclick = () => { document.onkeydown = null; home(); };
+      app.querySelectorAll(".choice").forEach(b => b.onclick = () => answer(b.dataset.v === "1"));
+      const nx = document.getElementById("next"); if (nx) { nx.onclick = next; nx.focus({ preventScroll: true }); }
+    }
+    function answer(v) { if (picks.length > i) return; const ok = v === QS[i].a; picks.push({ v, ok }); beat(i, QS.length, ok); render(); }
+    function next() { if (picks.length > i) { i++; render(); window.scrollTo({ top: 0 }); } }
+    function report() {
+      const hits = picks.filter(p => p.ok).length, pct = Math.round(hits / QS.length * 100);
+      const verdict = pct === 100 ? "Ritmo sinusal perfeito." : pct >= 75 ? "Ritmo estável. Revise os vermelhos." : pct >= 50 ? "Arritmia leve: vale reler os estudos dirigidos." : "Parada! Volte aos estudos dirigidos e tente de novo.";
+      app.innerHTML = `<section class="report"><span class="eyebrow">Laudo</span><div class="score">${pct}%</div>
+        <p class="verdict">${hits} de ${QS.length} certas. ${verdict}</p>
+        <ol class="list">${QS.map((q, k) => `<li class="${picks[k].ok ? "" : "no"}"><span>${esc(q.s)} · resposta: ${q.a ? "V" : "F"}</span>${esc(q.t)}${!picks[k].ok && q.w ? `<em>${esc(q.w)}</em>` : ""}</li>`).join("")}</ol>
+        <div class="top"><button class="again" id="again">Nova rodada</button><button class="back" id="back">← Estudos dirigidos</button></div></section>`;
+      document.getElementById("again").onclick = vfGame;
+      document.getElementById("back").onclick = () => { document.onkeydown = null; home(); };
+    }
+    document.onkeydown = e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || i >= QS.length) return;
+      const k = e.key.toLowerCase();
+      if (picks.length === i && (k === "v" || k === "f")) { e.preventDefault(); answer(k === "v"); }
+      else if (picks.length > i && e.key === "Enter" && document.activeElement?.id !== "next") { e.preventDefault(); next(); }
+    };
+    render(); window.scrollTo({ top: 0 });
+  }
+
+  home();
+})();
+</script>
+
