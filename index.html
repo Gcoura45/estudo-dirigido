@@ -3,6 +3,8 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Quiz dos estudos dirigidos VI, VII e VIII de Anatomia (BAN 210): questões em ordem aleatória, com explicação de cada resposta.">
+<meta name="theme-color" content="#0e1417">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gcoura45.github.io/estudo-dirigido/">
 <meta property="og:title" content="Estudo Dirigido BAN 210">
@@ -111,7 +113,7 @@ kbd { font: 500 .78rem var(--f-mono); background: #ffffff18; border-radius: 4px;
 .subjects { display: grid; gap: 12px; }
 .subject { text-align: left; border: 0; border-radius: 14px; padding: 4px; background: linear-gradient(180deg, #cfe8f2, #a9d4e6);
   box-shadow: 0 0 40px -14px color-mix(in srgb, var(--glow) 80%, transparent); transition: transform .15s; }
-.subject:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) { .subject:hover { transform: translateY(-2px); } }
 .subject .film { background: var(--film); color: var(--ink); border-radius: 10px; padding: 16px; display: grid; gap: 6px; border-left: 6px solid var(--sys); position: relative; }
 .subject .tape { background: var(--sys); color: #fff; }
 .subject h2 { margin: 0; font: 700 1.35rem/1.15 var(--f-display); }
@@ -160,6 +162,16 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   filter: drop-shadow(0 0 6px #ff9f1a66) drop-shadow(0 0 10px #8b5cf655); }
 @keyframes rainbow { to { background-position: 200% 0; } }
 @media (prefers-reduced-motion: reduce) { .rainbow { animation: none; } }
+/* phone: no tap flash, no 300ms delay, no label selection, no zoom-on-focus, no accidental pull-to-refresh (it would wipe the round) */
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+button, a, select, summary, [role="button"] { touch-action: manipulation; }
+button, summary, [role="button"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:where(button:not(:disabled)):active { transform: scale(.97); transition: transform 100ms ease-out; }
+@media (pointer: coarse) { input, textarea, select { font-size: 16px !important; } }
+/* phone, during a round: compact header so the question starts on the first screen */
+@media (max-width: 600px) { body.round .sub, body.round .eyebrow { display: none; } body.round h1 { font-size: 1.35rem; }
+  body.round .wrap { gap: 10px; } body.round .ecg svg { height: 34px; } }
+body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px))); }
 </style>
 
 <main class="wrap">
@@ -211,7 +223,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   const nQ = e => e.qs.reduce((s, q) => s + (q.t === "vf" ? q.items.length : 1), 0);
 
   function home() {
-    ed = null; clearBeats();
+    ed = null; clearBeats(); document.body.classList.remove("round");
     sub.textContent = "Escolha um estudo dirigido. As questões são as mesmas dos PDFs, com gabarito e explicação de cada item.";
     app.innerHTML = `<div class="subjects">${EDS.map((e, i) => {
         const b = store.get("ed-best:" + e.id), max = e.qs.reduce((s, q) => s + total(q), 0);
@@ -246,6 +258,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   }
 
   function renderEd() {
+    document.body.classList.add("round");
     const { obj, max, got } = tally();
     clearBeats(); obj.forEach((k, j) => S[k].done && beat(j, obj.length, scored(ed.qs[k], S[k]) === total(ed.qs[k])));
     bpm.textContent = `${got}/${max} pontos`;
@@ -293,7 +306,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
             <button data-vf="${j}" data-val="1" aria-pressed="${a.v[j] === true}" ${a.done ? "disabled" : ""}>V</button>
             <button data-vf="${j}" data-val="0" aria-pressed="${a.v[j] === false}" ${a.done ? "disabled" : ""}>F</button></div>
           <span>${esc(it[0])}${a.done ? `<span class="fix ${ok ? "ok" : ""}">${ok ? "Certo" : "Errado"} · é ${it[1] ? "verdadeiro" : "falso"}. ${esc(it[2])}</span>` : ""}</span></div>`; }).join("")}</div>
-      ${a.done ? "" : `<button class="check" data-check="${k}">Conferir</button>`}`;
+      ${a.done || q.items.length === 1 ? "" : `<button class="check" data-check="${k}">Conferir</button>`}`;
     if (q.t === "fill") { let n = -1;
       const txt = esc(q.text).replace(/__/g, () => { n++; const ok = +a.v[n] === q.a[n];
         return `<select id="f${k}-${n}" data-blank="${n}" aria-label="Lacuna ${n + 1}" class="${a.done ? (ok ? "right" : "wrong") : ""}" ${a.done ? "disabled" : ""}><option value="">( ${n + 1} )</option>${q.bank.map((b, i) => `<option value="${i + 1}" ${+a.v[n] === i + 1 ? "selected" : ""}>${i + 1} - ${esc(b)}</option>`).join("")}</select>${a.done && !ok ? ` <span class="fix">→ ${esc(q.bank[q.a[n] - 1])}</span>` : ""}`; });
@@ -310,7 +323,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     app.querySelectorAll("[data-mc]").forEach(b => b.onclick = () => { const k = card(b); S[k].pick = +b.dataset.mc; S[k].done = true; renderKeep(k); });
     app.querySelectorAll("[data-row]").forEach(s => s.onchange = () => { S[card(s)].v[+s.dataset.row] = s.value; });
     app.querySelectorAll("[data-blank]").forEach(s => s.onchange = () => { S[card(s)].v[+s.dataset.blank] = s.value; });
-    app.querySelectorAll("[data-vf]").forEach(b => b.onclick = () => { const k = card(b); S[k].v[+b.dataset.vf] = b.dataset.val === "1"; renderKeep(k); });
+    app.querySelectorAll("[data-vf]").forEach(b => b.onclick = () => { const k = card(b); S[k].v[+b.dataset.vf] = b.dataset.val === "1"; if (ed.qs[k].items.length === 1) S[k].done = true; renderKeep(k); });
     app.querySelectorAll("[data-check]").forEach(b => b.onclick = () => { S[+b.dataset.check].done = true; renderKeep(+b.dataset.check); });
     app.querySelectorAll("[data-model]").forEach(b => b.onclick = () => { S[+b.dataset.model].open = true; renderKeep(+b.dataset.model); });
     app.querySelectorAll("[data-essay]").forEach(t => t.oninput = () => { S[+t.dataset.essay].text = t.value; });
@@ -324,6 +337,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
 
   // ---- quick true/false review (mixes the V/F items of the three guides)
   function vfGame() {
+    document.body.classList.add("round");
     const pool = EDS.flatMap(e => e.qs.filter(q => q.t === "vf").flatMap(q => q.items.map(it => ({ s: e.tag + " · " + e.title, t: it[0], a: it[1], w: it[2] }))));
     const QS = shuffle(pool).slice(0, 12);
     let i = 0; const picks = [];
