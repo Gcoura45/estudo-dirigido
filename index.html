@@ -206,6 +206,10 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
 
   let ed = null, S = null, order = [], pos = 0;  // current guide, its answers, the shuffled question order and where we are
 
+  // V/F questions from the PDFs are split so each statement is its own question
+  const split = (q, extra) => q.t === "vf" ? q.items.map((it, j) => Object.assign({}, q, extra, { items: [it], _it: j + 1 })) : [Object.assign({}, q, extra)];
+  const nQ = e => e.qs.reduce((s, q) => s + (q.t === "vf" ? q.items.length : 1), 0);
+
   function home() {
     ed = null; clearBeats();
     sub.textContent = "Escolha um estudo dirigido. As questões são as mesmas dos PDFs, com gabarito e explicação de cada item.";
@@ -213,10 +217,10 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
         const b = store.get("ed-best:" + e.id), max = e.qs.reduce((s, q) => s + total(q), 0);
         return `<button class="subject" data-i="${i}" style="--sys:${e.color}"><div class="film">
           <span class="tape">${esc(e.tag)}</span>${b !== null ? `<span class="best">recorde ${b}/${max}</span>` : ""}
-          <h2>${esc(e.title)}</h2><p>${e.qs.length} questões em ordem aleatória · alternativas, colunas, V ou F, lacunas e dissertativas</p></div></button>`; }).join("")}
+          <h2>${esc(e.title)}</h2><p>${nQ(e)} questões em ordem aleatória · alternativas, colunas, V ou F, lacunas e dissertativas</p></div></button>`; }).join("")}
       </div>
       <button class="subject" id="all" style="--sys:#2fb27e"><div class="film"><span class="tape">Tudo junto</span>${(b => b !== null ? `<span class="best">recorde ${b}/69</span>` : "")(store.get("ed-best:all"))}
-        <h2>ED VI, VII e VIII</h2><p>As 30 questões dos três estudos dirigidos misturadas</p></div></button>
+        <h2>ED VI, VII e VIII</h2><p>As ${EDS.reduce((s, e) => s + nQ(e), 0)} questões dos três estudos dirigidos misturadas</p></div></button>
       <button class="side" id="vf"><b>Revisão rápida: verdadeiro ou falso</b><small>12 afirmações misturadas dos três estudos dirigidos</small></button>`;
     app.querySelectorAll(".subject[data-i]").forEach(b => b.onclick = () => openEd(+b.dataset.i));
     document.getElementById("vf").onclick = vfGame;
@@ -228,8 +232,8 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   function openEd(i) {
     ed = i === "all"
       ? { id: "all", tag: "Tudo junto", title: "ED VI, VII e VIII", color: "#2fb27e", src: "all",
-          qs: EDS.flatMap(e => e.qs.map((q, k) => Object.assign({}, q, { _e: e, _n: k + 1 }))) }
-      : Object.assign({ src: i }, EDS[i]);
+          qs: EDS.flatMap(e => e.qs.flatMap((q, k) => split(q, { _e: e, _n: k + 1 }))) }
+      : Object.assign({ src: i }, EDS[i], { qs: EDS[i].qs.flatMap((q, k) => split(q, { _n: k + 1 })) });
     S = ed.qs.map(() => ({ done: false, v: [], pick: null, open: false, text: "" }));
     order = shuffle(ed.qs.map((_, k) => k)); pos = 0;
     sub.textContent = `${ed.tag} · ${ed.title}. Questões em ordem aleatória, uma de cada vez.`;
@@ -249,7 +253,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     const k = order[pos], q = ed.qs[k], ready = !total(q) || S[k].done, last = pos + 1 === order.length;
     app.innerHTML = `<div class="top"><button class="back" id="back">← Estudos dirigidos</button><span class="pts">${pos + 1} / ${order.length} · ${got}/${max} pontos</span></div>
       <div class="viewer"><article class="card qcard" data-k="${k}">
-        <span class="tape" style="background:${q._e ? q._e.color : ed.color};color:#fff">${q._e ? q._e.tag + " · " : ""}Questão ${q._n || k + 1} do PDF</span>${body(q, S[k], k)}
+        <span class="tape" style="background:${q._e ? q._e.color : ed.color};color:#fff">${q._e ? q._e.tag + " · " : ""}Questão ${q._n} do PDF${q._it ? " · item " + q._it : ""}</span>${body(q, S[k], k)}
         ${ready ? `<button class="next" id="next">${last ? "Ver resultado" : q.t === "essay" && !S[k].open ? "Pular" : "Próxima"}</button>` : ""}</article></div>`;
     document.getElementById("back").onclick = home;
     const nx = document.getElementById("next"); if (nx) nx.onclick = () => { pos++; renderEd(); window.scrollTo({ top: 0 }); };
@@ -263,7 +267,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     app.innerHTML = `<section class="report"><span class="eyebrow">Laudo · ${esc(ed.tag)}</span><div class="score">${pct}%</div>
       <p class="verdict">${got} de ${max} pontos. ${verdict}</p>
       <ol class="list">${order.map(k => { const q = ed.qs[k], t = total(q), g = t ? scored(q, S[k]) : 0;
-        return `<li class="${t && g < t ? "no" : ""}"><span>${q._e ? esc(q._e.tag) + " · " : ""}Questão ${q._n || k + 1}${t ? ` · ${g}/${t}` : " · dissertativa"}</span>${esc(q.q)}</li>`; }).join("")}</ol>
+        return `<li class="${t && g < t ? "no" : ""}"><span>${q._e ? esc(q._e.tag) + " · " : ""}Questão ${q._n}${q._it ? " · item " + q._it : ""}${t ? ` · ${g}/${t}` : " · dissertativa"}</span>${esc(q._it ? q.items[0][0] : q.q)}</li>`; }).join("")}</ol>
       <div class="top"><button class="again" id="again">Nova rodada</button><button class="back" id="back">← Estudos dirigidos</button></div></section>`;
     document.getElementById("again").onclick = () => openEd(ed.src);
     document.getElementById("back").onclick = home;
