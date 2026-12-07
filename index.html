@@ -315,7 +315,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
           return `<div class="row ${ok ? "right" : "wrong"}"><b>(${j + 1})</b><span>${esc(q.bank[n - 1])}<span class="fix ${ok ? "ok" : ""}">${ok ? "Certo. " : "Você marcou " + (a.v[j] ? esc(q.bank[a.v[j] - 1]) : "nada") + ". "}${esc(q.x[j])}</span></span></div>`; }).join("")}</div>`
           : `<button class="check" data-check="${k}">Conferir</button>`}`; }
     return head + `<textarea id="e${k}" data-essay="${k}" placeholder="Escreva sua resposta (fica só nesta página)">${esc(a.text)}</textarea>
-      ${a.open ? `<div class="model"><b>Resposta-modelo</b>${esc(q.r)}</div>` : `<button class="check" data-model="${k}">Ver resposta-modelo</button>`}`;
+      ${a.open ? `<div class="model"><b>Resposta-modelo</b>${esc(q.r).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>` : `<button class="check" data-model="${k}">Ver resposta-modelo</button>`}`;
   }
 
   function wire() {
