@@ -172,6 +172,52 @@ button, summary, [role="button"] { -webkit-user-select: none; user-select: none;
 @media (max-width: 600px) { body.round .sub, body.round .eyebrow { display: none; } body.round h1 { font-size: 1.35rem; }
   body.round .wrap { gap: 10px; } body.round .ecg svg { height: 34px; } }
 body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px))); }
+.voz, .voz-on {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  font-family: var(--f-body);
+}
+.voz [hidden] { display: none; }
+.voz-btn {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--film);
+  font: 500 0.78rem/1.2 var(--f-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.voz-btn:hover { border-color: var(--glow); color: var(--glow); }
+.voz-btn[aria-pressed="true"] {
+  border-color: var(--glow);
+  color: var(--glow);
+  background: color-mix(in srgb, var(--glow) 14%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--glow) 35%, transparent), inset 0 0 8px color-mix(in srgb, var(--glow) 18%, transparent);
+}
+.voz-btn:focus-visible, .voz-vol:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; border-radius: 999px; }
+.voz-vol {
+  -webkit-appearance: none;
+  appearance: none;
+  width: clamp(4.5rem, 20vw, 6.25rem);
+  height: 1.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.voz-vol::-webkit-slider-runnable-track { height: 3px; border-radius: 999px; background: #ffffff38; }
+.voz-vol::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 14px; height: 14px; margin-top: -5.5px; border-radius: 50%; background: var(--glow); border: 2px solid var(--room); box-shadow: 0 0 8px var(--glow); }
+.voz-vol::-moz-range-track { height: 3px; border-radius: 999px; background: #ffffff38; border: 0; }
+.voz-vol::-moz-range-progress { height: 3px; border-radius: 999px; background: var(--glow); }
+.voz-vol::-moz-range-thumb { box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; background: var(--glow); border: 2px solid var(--room); box-shadow: 0 0 8px var(--glow); }
+@media (max-width: 420px) { .voz, .voz-on { gap: 0.35rem; } .voz-btn { padding: 0.3rem 0.65rem; font-size: 0.72rem; } .voz-vol { width: 4.5rem; } }
+
+.voz [hidden], .voz[hidden] { display: none; }
 </style>
 
 <main class="wrap">
@@ -180,12 +226,14 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
     <h1>Estudos <em>dirigidos</em></h1>
     <span class="byline">criado por <span class="rainbow">GCOURA45</span></span>
     <p class="sub" id="sub">Escolha uma opção. Estudos dirigidos dos PDFs e perguntas novas, com gabarito e explicação.</p>
+    <div class="voz"><button class="voz-btn" id="vozLig" type="button" aria-pressed="false">Áudio desligado</button><span class="voz-on" hidden><input type="range" class="voz-vol" id="vozVol" min="0" max="100" aria-label="Volume da voz"><button class="voz-btn voz-rep" id="vozRep" type="button">Ouvir de novo</button></span></div>
   </header>
   <div class="ecg" aria-hidden="true"><svg id="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="base" d="M0 34H1200"/></svg><span class="read" id="bpm"></span></div>
   <section id="app" aria-live="polite"></section>
 </main>
 
 <script src="eds.js" charset="utf-8"></script>
+<script src="voz.js" charset="utf-8"></script>
 <script>
 (function () {
   const EDS = window.EDS;
@@ -216,6 +264,19 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
     return 0;
   }
 
+  // ---- narration: reads the current question; off until the person turns it on
+  const audio = new Audio(); let voz = false, falando = null;
+  const lig = document.getElementById("vozLig"), vol = document.getElementById("vozVol");
+  const play = () => { if (voz && falando) { audio.src = VOZ.name(falando); audio.play().catch(() => {}); } };
+  function say(t) { if (t === falando) return; falando = t; audio.pause(); play(); }
+  function setVoz(on) { voz = on; lig.setAttribute("aria-pressed", on); lig.textContent = on ? "Áudio ligado" : "Áudio desligado";
+    document.querySelector(".voz-on").hidden = !on; store.set("ed-voz", on); if (on) play(); else audio.pause(); }
+  vol.value = store.get("ed-vol") ?? 35; audio.volume = vol.value / 100;
+  vol.oninput = () => { audio.volume = vol.value / 100; store.set("ed-vol", +vol.value); };
+  lig.onclick = () => setVoz(!voz);
+  document.getElementById("vozRep").onclick = play;
+  setVoz(!!store.get("ed-voz"));
+
   let ed = null, S = null, order = [], pos = 0;  // current guide, its answers, the shuffled question order and where we are
 
   // V/F questions from the PDFs are split so each statement is its own question
@@ -223,6 +284,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
   const nQ = e => e.qs.reduce((s, q) => s + (q.t === "vf" ? q.items.length : 1), 0);
 
   function home() {
+    say(null);
     ed = null; clearBeats(); document.body.classList.remove("round");
     sub.textContent = "Escolha uma opção. Estudos dirigidos dos PDFs e perguntas novas, com gabarito e explicação de cada item.";
     app.innerHTML = `<div class="subjects">${EDS.map((e, i) => {
@@ -264,6 +326,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
     bpm.textContent = `${got}/${max} pontos`;
     if (pos >= order.length) return reportEd(obj, max, got);
     const k = order[pos], q = ed.qs[k], ready = !total(q) || S[k].done, last = pos + 1 === order.length;
+    say(VOZ.speech(q));
     app.innerHTML = `<div class="top"><button class="back" id="back">← Estudos dirigidos</button><span class="pts">${pos + 1} / ${order.length} · ${got}/${max} pontos</span></div>
       <div class="viewer"><article class="card qcard" data-k="${k}">
         <span class="tape" style="background:${q._e ? q._e.color : ed.color};color:#fff">${q._e ? q._e.tag + " · " : ""}Questão ${q._n}${(q._e || ed).id === "novas" ? " · pergunta nova" : " do PDF"}${q._it ? " · item " + q._it : ""}</span>${body(q, S[k], k)}
@@ -274,6 +337,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
   }
 
   function reportEd(obj, max, got) {
+    say(null);
     const b = store.get("ed-best:" + ed.id); if (b === null || got > b) store.set("ed-best:" + ed.id, got);
     const pct = max ? Math.round(got / max * 100) : 0;
     const verdict = pct === 100 ? "Ritmo sinusal perfeito." : pct >= 75 ? "Ritmo estável. Revise o que ficou vermelho." : pct >= 50 ? "Arritmia leve: vale reler os estudos dirigidos." : "Parada! Volte aos estudos dirigidos e tente de novo.";
@@ -343,6 +407,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
     let i = 0; const picks = [];
     clearBeats(); sub.textContent = "12 afirmações sorteadas dos itens de V ou F de todas as opções. Cada resposta bate no eletro.";
     function render() {
+      say(i < QS.length ? "Verdadeiro ou falso? " + QS[i].t.replace(/\*\*/g, "").replace(/→/g, ", depois, ") : null);
       bpm.textContent = picks.length ? `${picks.filter(p => p.ok).length}/${picks.length} certas` : "";
       if (i >= QS.length) return report();
       const q = QS[i], done = picks.length > i, p = picks[i];
