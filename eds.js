@@ -3,6 +3,309 @@
 // fill (text com __ nas lacunas, a = números certos em ordem), essay (r = resposta-modelo).
 window.EDS = [
 {
+ "id": "novas",
+ "tag": "Novas",
+ "title": "Perguntas novas",
+ "color": "#e8590c",
+ "qs": [
+  {
+   "t": "vf",
+   "q": "Julgue as sentenças sobre o órgão vestibulococlear como verdadeiras ou falsas:",
+   "items": [
+    [
+     "A membrana timpânica está conectada ao cabo da bigorna em seu centro. A bigorna se conecta ao martelo e este se conecta à base do estribo, que está ligado à orelha interna.",
+     false,
+     "A membrana timpânica conecta-se ao cabo do martelo; o martelo articula-se com a bigorna, e esta com o estribo, cuja base se liga à orelha interna."
+    ],
+    [
+     "A otite média pode ocorrer após infecção de vias aéreas superiores (nariz e garganta), devido à comunicação da laringofaringe com a cavidade timpânica por meio da tuba auditiva.",
+     false,
+     "A tuba auditiva comunica a cavidade timpânica com a nasofaringe (parte nasal da faringe), e não com a laringofaringe."
+    ],
+    [
+     "Órgão de Corti (espiral) é uma organização de receptores ciliados localizados no ducto coclear que, ao serem estimulados, conduzem os estímulos sonoros que serão interpretados no córtex auditivo.",
+     true,
+     "O órgão espiral (de Corti) localiza-se no ducto coclear e contém células ciliadas receptoras que transduzem ondas sonoras em impulsos enviados ao córtex auditivo."
+    ],
+    [
+     "O estribo comunica-se com a orelha interna através da janela oval (do vestíbulo) realizando movimentos de pistão, transferindo esta energia vibratória para a orelha interna.",
+     true,
+     "A base do estribo articula-se com a janela do vestíbulo (oval), realizando movimentos tipo pistão que transmitem vibrações à perilinfa da orelha interna."
+    ],
+    [
+     "O órgão vestibulococlear (ou orelha interna) é responsável exclusivamente pela audição, sendo que a função de equilíbrio é processada inteiramente pelo cerebelo e por receptores de propriocepção localizados nos músculos e articulações.",
+     false,
+     "O órgão vestibulococlear (orelha interna) atua tanto na audição (cóclea) quanto no equilíbrio (vestíbulo e ductos semicirculares)."
+    ]
+   ]
+  },
+  {
+   "t": "match",
+   "q": "Relacione as estruturas do sistema genital feminino com as descrições:",
+   "cols": [
+    "Vulva",
+    "Ovário",
+    "Tuba uterina",
+    "Útero",
+    "Vagina"
+   ],
+   "rows": [
+    [
+     "É um órgão oco, ímpar e mediano, em forma de uma pera invertida, achatado no sentido ântero-posterior.",
+     4,
+     "Descrição anatômica clássica do útero: órgão oco, ímpar, mediano, piriforme invertido e achatado ântero-posteriormente."
+    ],
+    [
+     "É um tubo músculo-membranáceo mediano; superiormente insere-se no contorno da parte média do colo do útero e para baixo atravessa o assoalho da pelve para se abrir na vulva.",
+     5,
+     "A vagina é o canal músculo-membranáceo mediano que se estende do colo do útero até o vestíbulo da vulva."
+    ],
+    [
+     "Situa-se por trás do ligamento largo do útero e logo abaixo da tuba uterina, possuindo 3 ligamentos de sustentação.",
+     2,
+     "O ovário situa-se posteriormente ao ligamento largo e inferiormente à tuba uterina, sustentado pelo ligamento suspensor, ligamento próprio do ovário e mesovário."
+    ],
+    [
+     "Divide-se em 4 regiões, que no sentido médio-lateral são: uterina, istmo, ampola e infundíbulo.",
+     3,
+     "A tuba uterina divide-se, de medial para lateral, em parte uterina, istmo, ampola e infundíbulo."
+    ],
+    [
+     "Monte do púbis, lábios maiores e menores, clitóris, bulbo do vestíbulo e glândulas vestibulares maiores.",
+     1,
+     "Essas estruturas compõem os órgãos genitais externos femininos, conhecidos em conjunto como vulva (pudendo feminino)."
+    ]
+   ]
+  },
+  {
+   "t": "vf",
+   "q": "Marque V ou F sobre o sistema genital masculino e endócrino:",
+   "items": [
+    [
+     "O descenso testicular é um evento em que os testículos migram do abdome para o escroto e ocorre após o nascimento.",
+     false,
+     "O descenso testicular ocorre durante a vida intrauterina (fetal), geralmente completando-se antes do nascimento."
+    ],
+    [
+     "A espermatogênese ocorre no epidídimo e requer uma temperatura ótima de cerca de 37°C.",
+     false,
+     "A espermatogênese ocorre nos túbulos seminíferos dos testículos (o epidídimo atua na maturação e armazenamento) e requer temperatura cerca de 2 a 3°C abaixo da corporal (aprox. 34-35°C)."
+    ],
+    [
+     "O pênis é constituído de 3 cilindros eréteis, sendo eles dois corpos cavernosos e um corpo esponjoso.",
+     true,
+     "O pênis é formado por três cilindros de tecido erétil: dois corpos cavernosos dorsais e um corpo esponjoso ventral."
+    ],
+    [
+     "A uretra masculina percorre internamente o corpo cavernoso em toda sua extensão.",
+     false,
+     "A parte esponjosa da uretra masculina percorre o interior do corpo esponjoso, e não dos corpos cavernosos (além de possuir porções proximais antes do pênis)."
+    ],
+    [
+     "As células de Leydig, localizadas no compartimento intersticial, são responsáveis pela produção de testosterona.",
+     true,
+     "As células intersticiais (de Leydig), situadas no interstício entre os túbulos seminíferos, produzem testosterona."
+    ]
+   ]
+  },
+  {
+   "t": "vf",
+   "q": "Julgue as sentenças sobre o sistema genital feminino como verdadeiras ou falsas:",
+   "items": [
+    [
+     "A gravidez ectópica ou tubária pode acontecer devido à ocorrência da fecundação inadequada na tuba uterina.",
+     false,
+     "A fecundação normalmente ocorre na tuba uterina (ampola); a gravidez ectópica tubária decorre da implantação (nidação) inadequada do embrião na tuba. Atenção: item discutível, vale confirmar com o professor."
+    ],
+    [
+     "Os movimentos peristálticos e ciliares são mecanismos que promovem o direcionamento do ovócito e/ou zigoto na tuba uterina em direção ao útero.",
+     true,
+     "As contrações peristálticas musculares e o batimento ciliar do epitélio tubário impulsionam o ovócito ou zigoto rumo à cavidade uterina."
+    ],
+    [
+     "A progesterona é um hormônio que possui ação em todos os revestimentos uterinos (perimétrio, miométrio e endométrio).",
+     false,
+     "A progesterona atua sobre o endométrio (fase secretora) e o miométrio (inibição de contrações), não exercendo ação sobre o perimétrio (túnica serosa). Atenção: item discutível (o endométrio é o principal alvo), vale confirmar com o professor."
+    ],
+    [
+     "A principal função do miométrio é a produção contínua de progesterona durante a fase lútea.",
+     false,
+     "O miométrio é a camada muscular responsável pelas contrações uterinas; a produção de progesterona na fase lútea é função do corpo lúteo ovariano."
+    ],
+    [
+     "O clitóris é constituído de ramos, corpo e glande, sendo a glande a parte mais exteriorizada na vulva.",
+     true,
+     "O clitóris é formado por ramos (cruras), corpo e glande, sendo a glande sua porção mais visível e exteriorizada na vulva."
+    ]
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "A retina humana possui duas regiões com funções visuais opostas: a mácula lútea e o disco do nervo óptico. Assinale a alternativa que descreve corretamente a diferença anatômica fundamental entre estas regiões:",
+   "o": [
+    "A mácula lútea possui uma alta concentração de bastonetes para visão noturna, enquanto o ponto cego contém exclusivamente cones para visão diurna.",
+    "O disco do nervo óptico tem uma grande densidade de cones, responsáveis pela visão detalhada, enquanto a mácula lútea não possui nenhum tipo de fotorreceptor.",
+    "Ambas as regiões não contêm fotorreceptores, mas a mácula lútea é a área de saída do nervo óptico e o ponto cego é o local de maior convergência de vasos sanguíneos.",
+    "A mácula lútea contém a maior concentração de cones (cor e detalhes), enquanto o disco do nervo óptico é a área onde o nervo óptico sai do globo ocular, desprovida de fotorreceptores.",
+    "O ponto cego é rico em células ganglionares, que processam a luz antes dos fotorreceptores, enquanto a mácula lútea é a área exclusiva para a visão periférica."
+   ],
+   "a": 3,
+   "x": [
+    "A mácula lútea é rica em cones (visão diurna, em cores e de alta acuidade), e o ponto cego (disco óptico) não possui fotorreceptores.",
+    "Inverte as regiões, pois a mácula lútea concentra cones e o disco do nervo óptico é desprovido de fotorreceptores.",
+    "A mácula lútea possui alta densidade de cones e não é o local de saída do nervo óptico.",
+    "A mácula lútea (especialmente a fóvea central) concentra cones para cor e detalhes, enquanto o disco do nervo óptico é a saída dos axônios do nervo óptico, sem fotorreceptores.",
+    "A mácula lútea é responsável pela visão central detalhada (não periférica), e o ponto cego corresponde à saída dos axônios ganglionares sem fotorreceptores."
+   ]
+  },
+  {
+   "t": "vf",
+   "q": "Marque V ou F sobre o sistema genital masculino:",
+   "items": [
+    [
+     "A secreção das glândulas anexas é de natureza neutra (pH neutro), importante para a manutenção dos espermatozoides.",
+     false,
+     "No conjunto, as secreções das glândulas anexas conferem caráter alcalino (pH ~7,2-8,0) ao sêmen, essencial para neutralizar a acidez da uretra e do canal vaginal."
+    ],
+    [
+     "Podemos nomear de sêmen a substância que percorre desde o epidídimo até o óstio externo da uretra.",
+     false,
+     "O sêmen só se forma após a adição das secreções das glândulas acessórias (a partir dos ductos ejaculatórios/uretra prostática); no epidídimo há apenas espermatozoides e fluido testicular/epididimário."
+    ],
+    [
+     "O epidídimo possui três regiões: cabeça, corpo e cauda, e em qualquer parte os espermatozoides são maduros.",
+     false,
+     "Embora tenha cabeça, corpo e cauda, os espermatozoides chegam imaturos na cabeça e amadurecem ao longo do trajeto, ficando maduros principalmente na cauda."
+    ],
+    [
+     "A uretra masculina atravessa 3 regiões, o que permite que ela seja subdividida em uretra prostática, esponjosa e membranosa.",
+     true,
+     "Verdadeiro pela divisão clássica adotada em textos como Dangelo e Fattini (uretra prostática, membranosa e esponjosa), embora a Terminologia Anatômica/Moore inclua uma 4ª porção (intramural/pré-prostática) e o item liste as partes fora da ordem proximal-distal."
+    ],
+    [
+     "As glândulas bulbouretrais secretam um fluido pré-ejaculatório, importante para a limpeza da uretra e lubrificação da glande.",
+     true,
+     "As glândulas bulbouretrais (de Cowper) secretam muco alcalino pré-ejaculatório que limpa/neutraliza resíduos urinários na uretra e lubrifica a glande."
+    ]
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "O néfron é a unidade estrutural e funcional dos rins. Qual sequência representa o caminho correto do filtrado até o ducto coletor?",
+   "o": [
+    "Túbulo contorcido proximal → Cápsula de Bowman → Alça de Henle → Ducto coletor → Túbulo contorcido distal",
+    "Alça de Henle → Cápsula de Bowman → Túbulo contorcido proximal → Ducto coletor → Túbulo contorcido distal",
+    "Cápsula de Bowman → Túbulo contorcido proximal → Alça de Henle → Túbulo contorcido distal → Ducto coletor",
+    "Cápsula de Bowman → Alça de Henle → Túbulo contorcido distal → Túbulo contorcido proximal → Ducto coletor",
+    "Túbulo contorcido proximal → Túbulo contorcido distal → Cápsula de Bowman → Alça de Henle → Ducto coletor"
+   ],
+   "a": 2,
+   "x": [
+    "O filtrado entra primeiro na cápsula de Bowman antes do túbulo contorcido proximal, e o ducto coletor é a etapa final, após o túbulo contorcido distal.",
+    "A alça de Henle não é o ponto inicial e o ducto coletor vem após o túbulo contorcido distal.",
+    "O filtrado glomerular segue da cápsula de Bowman para o túbulo contorcido proximal, alça de Henle, túbulo contorcido distal e finalmente ducto coletor.",
+    "Inverte a posição do túbulo contorcido proximal com a alça de Henle e o túbulo contorcido distal.",
+    "Coloca os túbulos contorcidos antes da cápsula de Bowman e antes da alça de Henle."
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "Assinale a característica que NÃO corresponde à vagina:",
+   "o": [
+    "Canal que se estende do exterior do corpo até o colo do útero.",
+    "Local que dá passagem aos espermatozoides.",
+    "A túnica muscular da vagina pode se distender bastante para acomodar o pênis durante a relação sexual e o lactente durante o parto.",
+    "A descamação da mucosa vaginal é responsável pelo fluxo menstrual.",
+    "Situada posteriormente à bexiga e à uretra e anteriormente ao reto."
+   ],
+   "a": 3,
+   "x": [
+    "É o canal que se estende do vestíbulo vaginal (exterior) até o colo do útero.",
+    "Recebe o pênis e permite a passagem dos espermatozoides em direção ao útero.",
+    "Sua túnica muscular lisa e pregas permitem grande distensão na relação sexual e no parto.",
+    "O fluxo menstrual resulta da descamação da camada funcional do endométrio uterino, e não da mucosa vaginal.",
+    "Localiza-se anatomicamente atrás da bexiga e da uretra e à frente do reto."
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "Sobre os órgãos da visão e vestibulococlear, assinale a alternativa CORRETA:",
+   "o": [
+    "Os menores ossos do corpo humano localizam-se na orelha externa, sendo denominados: estribo, bastonete e martelo.",
+    "Os músculos extrínsecos do olho, que realizam a movimentação do globo ocular, possuem inserções na córnea.",
+    "A perilinfa é um líquido contido entre o labirinto ósseo e o membranoso, primordial para a propagação do sentido da audição.",
+    "Na janela redonda ocorre a comunicação da orelha média com a tuba auditiva.",
+    "A janela do vestíbulo mantém comunicação com a orelha média através do martelo."
+   ],
+   "a": 2,
+   "x": [
+    "Os ossículos ficam na orelha média (não externa) e são martelo, bigorna e estribo (bastonete é fotorreceptor da retina).",
+    "Os músculos extrínsecos do bulbo do olho inserem-se na esclera, e não na córnea.",
+    "A perilinfa preenche o espaço entre o labirinto ósseo e o membranoso, sendo fundamental na transmissão mecânica das ondas sonoras.",
+    "A janela redonda (da cóclea) separa a orelha média da rampa timpânica da orelha interna; a tuba auditiva liga a orelha média à nasofaringe.",
+    "A janela do vestíbulo (oval) relaciona-se com a base do estribo, e não com o martelo."
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "Todas as alternativas a respeito do olho estão corretas, EXCETO:",
+   "o": [
+    "A córnea, o humor aquoso, a lente e o humor vítreo são meios dióptricos do olho.",
+    "O mecanismo de acomodação da lente ocorre devido à adaptação do músculo ciliar presente no corpo ciliar.",
+    "A íris funciona como um diafragma circular, pois controla a intensidade de luz que irá incidir na retina.",
+    "A corioide é responsável por produzir o humor aquoso para garantir sua própria nutrição, já que ela é avascular.",
+    "O ponto cego do olho é corrigido pelo cérebro com informações das imagens periféricas e com a percepção do olho contralateral, graças à existência do quiasma óptico."
+   ],
+   "a": 3,
+   "x": [
+    "Córnea, humor aquoso, lente (cristalino) e corpo/humor vítreo compõem os meios dióptricos (refrativos) do olho.",
+    "A contração e o relaxamento do músculo ciliar alteram a tensão zonular e a curvatura da lente na acomodação visual.",
+    "A íris regula o diâmetro da pupila como um diafragma, controlando a entrada de luz até a retina.",
+    "A corioide é ricamente vascularizada (não avascular), e o humor aquoso é produzido pelos processos ciliares do corpo ciliar para nutrir estruturas avasculares como córnea e lente.",
+    "O sistema visual central compensa o escotoma fisiológico do ponto cego usando informações adjacentes e a sobreposição do campo visual contralateral viabilizada pelo quiasma óptico."
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "A vasectomia é um recurso procurado por indivíduos que não desejam ter filhos. A eficácia desse método anticoncepcional deve-se a:",
+   "o": [
+    "Ausência de espermatozoides no sêmen.",
+    "Alteração na produção do líquido seminal.",
+    "Impedimento da ejaculação.",
+    "Impedimento da produção de espermatozoides.",
+    "Alteração do controle hormonal."
+   ],
+   "a": 0,
+   "x": [
+    "A secção ou ligadura dos ductos deferentes bloqueia a passagem dos espermatozoides, resultando em sêmen sem espermatozoides.",
+    "As glândulas acessórias (seminais, próstata e bulbouretrais) mantêm intacta a produção do plasma seminal.",
+    "O homem continua ejaculando normalmente, pois a maior parte do volume ejaculado vem das glândulas acessórias.",
+    "Os testículos continuam realizando espermatogênese normalmente, e os espermatozoides retidos são reabsorvidos.",
+    "A síntese de testosterona pelas células de Leydig e o eixo hormonal permanecem inalterados."
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "Sobre o ciclo menstrual, é INCORRETO afirmar que:",
+   "o": [
+    "O endométrio aumenta sua espessura pelo estímulo da progesterona.",
+    "O hormônio folículo-estimulante, produzido pela hipófise, estimula o crescimento dos folículos ovarianos.",
+    "O hormônio luteinizante, produzido pela hipófise, é o gatilho da ovulação, uma vez que seu pico induz esse evento.",
+    "Os estrógenos são produzidos pelos folículos ovarianos em maturação e seu aumento crescente é o que induz o aumento de LH.",
+    "O fator determinante para que ocorra a menstruação é a diminuição do hormônio beta-hCG."
+   ],
+   "a": 4,
+   "x": [
+    "Embora o estrogênio promova o principal espessamento na fase proliferativa, a progesterona promove o espessamento secretor/edematoso e a manutenção endometrial na fase lútea.",
+    "O FSH secretado pela adeno-hipófise estimula o recrutamento e o crescimento dos folículos ovarianos.",
+    "O pico de LH secretado pela adeno-hipófise desencadeia a ruptura folicular e a ovulação.",
+    "Os folículos em maturação secretam quantidades crescentes de estrogênio, cujo nível elevado sustentado exerce feedback positivo induzindo o pico de LH.",
+    "No ciclo menstrual normal (sem gravidez) não há produção de beta-hCG; a menstruação é desencadeada pela regressão do corpo lúteo e queda de progesterona e estrogênio."
+   ]
+  }
+ ]
+},
+{
   id: "ed6", tag: "ED VI", title: "Urinário e genital masculino", color: "#e0a100",
   qs: [
     { t: "mc", q: "Sobre as funções do sistema urinário, assinale a alternativa correta:", o: [

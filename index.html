@@ -179,7 +179,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
     <span class="eyebrow">BAN 210 · Anatomia Humana</span>
     <h1>Estudos <em>dirigidos</em></h1>
     <span class="byline">criado por <span class="rainbow">GCOURA45</span></span>
-    <p class="sub" id="sub">Escolha um estudo dirigido. As questões são as mesmas dos PDFs, com gabarito e respostas-modelo.</p>
+    <p class="sub" id="sub">Escolha uma opção. Estudos dirigidos dos PDFs e perguntas novas, com gabarito e explicação.</p>
   </header>
   <div class="ecg" aria-hidden="true"><svg id="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="base" d="M0 34H1200"/></svg><span class="read" id="bpm"></span></div>
   <section id="app" aria-live="polite"></section>
@@ -224,16 +224,16 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
 
   function home() {
     ed = null; clearBeats(); document.body.classList.remove("round");
-    sub.textContent = "Escolha um estudo dirigido. As questões são as mesmas dos PDFs, com gabarito e explicação de cada item.";
+    sub.textContent = "Escolha uma opção. Estudos dirigidos dos PDFs e perguntas novas, com gabarito e explicação de cada item.";
     app.innerHTML = `<div class="subjects">${EDS.map((e, i) => {
         const b = store.get("ed-best:" + e.id), max = e.qs.reduce((s, q) => s + total(q), 0);
         return `<button class="subject" data-i="${i}" style="--sys:${e.color}"><div class="film">
           <span class="tape">${esc(e.tag)}</span>${b !== null ? `<span class="best">recorde ${b}/${max}</span>` : ""}
           <h2>${esc(e.title)}</h2><p>${nQ(e)} questões em ordem aleatória · alternativas, colunas, V ou F, lacunas e dissertativas</p></div></button>`; }).join("")}
       </div>
-      <button class="subject" id="all" style="--sys:#2fb27e"><div class="film"><span class="tape">Tudo junto</span>${(b => b !== null ? `<span class="best">recorde ${b}/69</span>` : "")(store.get("ed-best:all"))}
-        <h2>ED VI, VII e VIII</h2><p>As ${EDS.reduce((s, e) => s + nQ(e), 0)} questões dos três estudos dirigidos misturadas</p></div></button>
-      <button class="side" id="vf"><b>Revisão rápida: verdadeiro ou falso</b><small>12 afirmações misturadas dos três estudos dirigidos</small></button>`;
+      <button class="subject" id="all" style="--sys:#2fb27e"><div class="film"><span class="tape">Tudo junto</span>${(b => b !== null ? `<span class="best">recorde ${b}/${EDS.reduce((s, e) => s + e.qs.reduce((m, q) => m + total(q), 0), 0)}</span>` : "")(store.get("ed-best:all"))}
+        <h2>ED VI, VII, VIII e novas</h2><p>As ${EDS.reduce((s, e) => s + nQ(e), 0)} questões de todas as opções misturadas</p></div></button>
+      <button class="side" id="vf"><b>Revisão rápida: verdadeiro ou falso</b><small>12 afirmações misturadas de todas as opções</small></button>`;
     app.querySelectorAll(".subject[data-i]").forEach(b => b.onclick = () => openEd(+b.dataset.i));
     document.getElementById("vf").onclick = vfGame;
     document.getElementById("all").onclick = () => openEd("all");
@@ -243,7 +243,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
   // every visit is a new round: fresh answers, questions shuffled, shown one at a time
   function openEd(i) {
     ed = i === "all"
-      ? { id: "all", tag: "Tudo junto", title: "ED VI, VII e VIII", color: "#2fb27e", src: "all",
+      ? { id: "all", tag: "Tudo junto", title: "ED VI, VII, VIII e novas", color: "#2fb27e", src: "all",
           qs: EDS.flatMap(e => e.qs.flatMap((q, k) => split(q, { _e: e, _n: k + 1 }))) }
       : Object.assign({ src: i }, EDS[i], { qs: EDS[i].qs.flatMap((q, k) => split(q, { _n: k + 1 })) });
     S = ed.qs.map(() => ({ done: false, v: [], pick: null, open: false, text: "" }));
@@ -266,7 +266,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
     const k = order[pos], q = ed.qs[k], ready = !total(q) || S[k].done, last = pos + 1 === order.length;
     app.innerHTML = `<div class="top"><button class="back" id="back">← Estudos dirigidos</button><span class="pts">${pos + 1} / ${order.length} · ${got}/${max} pontos</span></div>
       <div class="viewer"><article class="card qcard" data-k="${k}">
-        <span class="tape" style="background:${q._e ? q._e.color : ed.color};color:#fff">${q._e ? q._e.tag + " · " : ""}Questão ${q._n} do PDF${q._it ? " · item " + q._it : ""}</span>${body(q, S[k], k)}
+        <span class="tape" style="background:${q._e ? q._e.color : ed.color};color:#fff">${q._e ? q._e.tag + " · " : ""}Questão ${q._n}${(q._e || ed).id === "novas" ? " · pergunta nova" : " do PDF"}${q._it ? " · item " + q._it : ""}</span>${body(q, S[k], k)}
         ${ready ? `<button class="next" id="next">${last ? "Ver resultado" : q.t === "essay" && !S[k].open ? "Pular" : "Próxima"}</button>` : ""}</article></div>`;
     document.getElementById("back").onclick = home;
     const nx = document.getElementById("next"); if (nx) nx.onclick = () => { pos++; renderEd(); window.scrollTo({ top: 0 }); };
@@ -341,7 +341,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
     const pool = EDS.flatMap(e => e.qs.filter(q => q.t === "vf").flatMap(q => q.items.map(it => ({ s: e.tag + " · " + e.title, t: it[0], a: it[1], w: it[2] }))));
     const QS = shuffle(pool).slice(0, 12);
     let i = 0; const picks = [];
-    clearBeats(); sub.textContent = "12 afirmações sorteadas dos itens de V ou F dos três estudos dirigidos. Cada resposta bate no eletro.";
+    clearBeats(); sub.textContent = "12 afirmações sorteadas dos itens de V ou F de todas as opções. Cada resposta bate no eletro.";
     function render() {
       bpm.textContent = picks.length ? `${picks.filter(p => p.ok).length}/${picks.length} certas` : "";
       if (i >= QS.length) return report();
