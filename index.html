@@ -265,11 +265,11 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
   }
 
   // ---- narration: reads the current question; off until the person turns it on
-  const audio = new Audio(); let voz = false, falando = null;
+  const audio = new Audio(); let voz = false, falando = null, depois = 0;
   const lig = document.getElementById("vozLig"), vol = document.getElementById("vozVol");
   const play = () => { if (voz && falando) { audio.src = VOZ.name(falando); audio.play().catch(() => {}); } };
-  function say(t) { if (t === falando) return; falando = t; audio.pause(); play(); }
-  function setVoz(on) { voz = on; lig.setAttribute("aria-pressed", on); lig.textContent = on ? "Áudio ligado" : "Áudio desligado";
+  function say(t) { if (t === falando) return; clearTimeout(depois); falando = t; audio.pause(); play(); }
+  function setVoz(on) { clearTimeout(depois); voz = on; lig.setAttribute("aria-pressed", on); lig.textContent = on ? "Áudio ligado" : "Áudio desligado";
     document.querySelector(".voz-on").hidden = !on; store.set("ed-voz", on); if (on) play(); else audio.pause(); }
   vol.value = store.get("ed-vol") ?? 35; audio.volume = vol.value / 100;
   vol.oninput = () => { audio.volume = vol.value / 100; store.set("ed-vol", +vol.value); };
@@ -279,7 +279,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
 
   // right = "plim" (two bright bells), wrong = low buzz; follows the audio button and volume
   let actx = null;
-  function som(ok) {
+  function som(ok, resposta) {
     if (!voz) return;
     actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
     const t = actx.currentTime, nota = (f, tipo, ini, dur, ganho) => {
@@ -287,7 +287,8 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
       g.gain.setValueAtTime(Math.max(ganho * vol.value / 100, .0001), t + ini); g.gain.exponentialRampToValueAtTime(.0001, t + ini + dur);
       o.connect(g).connect(actx.destination); o.start(t + ini); o.stop(t + ini + dur);
     };
-    audio.pause();
+    audio.pause(); clearTimeout(depois);
+    if (resposta) depois = setTimeout(() => { audio.src = VOZ.name(resposta); audio.play().catch(() => {}); }, 700);
     if (ok) { nota(1319, "sine", 0, .25, .6); nota(1976, "sine", .1, .5, .6); }
     else { nota(150, "sawtooth", 0, .45, .45); nota(141, "sawtooth", 0, .45, .45); }
   }
@@ -411,7 +412,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
   function renderKeep(k) {
     const y = window.scrollY; renderEd(); window.scrollTo({ top: y });
     const c = app.querySelector(`.qcard[data-k="${k}"]`), q = ed.qs[k];
-    if (c && S[k].done && total(q)) { const ok = scored(q, S[k]) === total(q); c.classList.add(ok ? "hit" : "miss"); som(ok); }
+    if (c && S[k].done && total(q)) { const ok = scored(q, S[k]) === total(q); c.classList.add(ok ? "hit" : "miss"); som(ok, VOZ.answer(q)); }
   }
 
   // ---- quick true/false review (mixes the V/F items of the three guides)
@@ -440,7 +441,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
       app.querySelectorAll(".choice").forEach(b => b.onclick = () => answer(b.dataset.v === "1"));
       const nx = document.getElementById("next"); if (nx) { nx.onclick = next; nx.focus({ preventScroll: true }); }
     }
-    function answer(v) { if (picks.length > i) return; const ok = v === QS[i].a; picks.push({ v, ok }); beat(i, QS.length, ok); render(); som(ok); }
+    function answer(v) { if (picks.length > i) return; const ok = v === QS[i].a; picks.push({ v, ok }); beat(i, QS.length, ok); render(); som(ok, VOZ.answer({ t: "vf", items: [[QS[i].t, QS[i].a, QS[i].w]] })); }
     function next() { if (picks.length > i) { i++; render(); window.scrollTo({ top: 0 }); } }
     function report() {
       const hits = picks.filter(p => p.ok).length, pct = Math.round(hits / QS.length * 100);

@@ -9,6 +9,14 @@
     if (q.t === "fill") t += " " + clean(q.text).replace(/__/g, "lacuna") + " Opções: " + q.bank.map((b, j) => `${j + 1}, ${b}.`).join(" ");
     return t.trim();
   }
+  // lido depois do som de acerto/erro; vazio quando não há gabarito (dissertativa)
+  function answer(q) {
+    if (q.t === "vf") return q.items.map(i => `A afirmação é ${i[1] ? "verdadeira" : "falsa"}. ${clean(i[2])}`).join(" ");
+    if (q.t === "mc") return `Resposta correta: alternativa ${L[q.a].toUpperCase()}. ${clean(q.o[q.a])}`;
+    if (q.t === "match") return "Respostas corretas. " + q.rows.map(r => `${q.cols[r[1] - 1]}: ${clean(r[0]).replace(/\.$/, "")}.`).join(" ");
+    if (q.t === "fill") { let n = 0; return "Resposta correta. " + clean(q.text).replace(/__/g, () => q.bank[q.a[n++] - 1]); }
+    return "";
+  }
   const name = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return "audio/" + h.toString(36) + ".mp3"; };
-  g.VOZ = { speech, name };
+  g.VOZ = { speech, answer, name };
 })(typeof window === "undefined" ? globalThis : window);
