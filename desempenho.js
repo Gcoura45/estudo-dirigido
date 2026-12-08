@@ -1,6 +1,7 @@
 (function () {
   const KEY = 'ed-desemp';
-  const SECS = [['Novas', '#e8590c'], ['ED VI', '#e0a100'], ['ED VII', '#d9487a'], ['ED VIII', '#8b5cf6']];
+  // [stored key (the section tag), colour, name shown]
+  const SECS = [['Novas', '#e8590c', 'Perguntas novas'], ['ED VI', '#e0a100', 'Urinário e genital masculino'], ['ED VII', '#d9487a', 'Genital feminino e endócrino'], ['ED VIII', '#8b5cf6', 'Sistema sensorial']];
   const SEC_SET = new Set(SECS.map(s => s[0]));
   const CIRC = 219.91;
   let resetPending = false, resetTimer = null;
@@ -113,10 +114,10 @@
   const barsWrap = $('.dsp-bars'), histEl = $('.dsp-history'), tipEl = $('.dsp-tip'), btnReset = $('.dsp-btn-reset');
 
   const barRefs = {};
-  for (const [k, col] of SECS) {
+  for (const [k, col, nome] of SECS) {
     const g = document.createElement('div');
     g.className = 'dsp-bar-group';
-    g.innerHTML = `<div class="dsp-bar-lbl"><span class="dsp-sec"><i class="dsp-sw" style="background:${col}" aria-hidden="true"></i>${k}</span><b>0/0 (0%)</b></div><div class="dsp-bar-track" role="progressbar" aria-label="${k}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="dsp-bar-fill" style="background:${col}"></div></div>`;
+    g.innerHTML = `<div class="dsp-bar-lbl"><span class="dsp-sec"><i class="dsp-sw" style="background:${col}" aria-hidden="true"></i>${nome}</span><b>0/0 (0%)</b></div><div class="dsp-bar-track" role="progressbar" aria-label="${nome}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="dsp-bar-fill" style="background:${col}"></div></div>`;
     barsWrap.appendChild(g);
     barRefs[k] = { txt: g.querySelector('b'), trk: g.querySelector('.dsp-bar-track'), fill: g.querySelector('.dsp-bar-fill') };
   }
@@ -177,7 +178,7 @@
     const rLen = data.r.length, rErr = rLen - rOk;
     histEl.setAttribute('aria-label', `${rLen === 1 ? 'Última resposta' : 'Últimas ' + rLen + ' respostas'}: ${rOk} ${rOk === 1 ? 'acerto' : 'acertos'} e ${rErr} ${rErr === 1 ? 'erro' : 'erros'}`);
     tipEl.hidden = !weakest;
-    if (weakest) { tipEl.firstElementChild.textContent = 'Revise: ' + weakest; tipEl.lastElementChild.textContent = ` (${Math.round(minPct)}% de acerto)`; }
+    if (weakest) { tipEl.firstElementChild.textContent = 'Revise: ' + SECS.find(s => s[0] === weakest)[2]; tipEl.lastElementChild.textContent = ` (${Math.round(minPct)}% de acerto)`; }
   }
 
   btnReset.addEventListener('click', () => {
