@@ -1237,7 +1237,6 @@ header{border-color:var(--teal-border)!important}
 #app .subject:hover,#app .side:hover{border-color:var(--teal)!important}
 /* animações */
 @keyframes entra{from{opacity:0;transform:translateY(22px) scale(.98)}}
-@keyframes flutua{50%{translate:0 -7px}}
 @keyframes acerto{30%{transform:scale(1.015);box-shadow:0 0 0 6px rgba(21,128,61,.35),0 18px 40px rgba(21,128,61,.25)}}
 @keyframes erro{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 @keyframes varre{from{background-position:0 -30vh}to{background-position:0 110vh}}
@@ -1246,8 +1245,6 @@ header{border-color:var(--teal-border)!important}
 #app .subject,#app .side{animation:entra .55s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .25s,box-shadow .25s,border-color .25s}
 #app .subject[data-i="1"]{animation-delay:.08s}#app .subject[data-i="2"]{animation-delay:.16s}#app .subject[data-i="3"]{animation-delay:.24s}#app #all{animation-delay:.32s}#app .side{animation-delay:.4s}
 #app .subject:hover,#app .side:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,40,52,.2)}
-#app .subjects .subject[data-i]::after,#app button#all::after{animation:flutua 4.5s ease-in-out infinite!important}
-#app .subjects .subject[data-i]:hover::after,#app button#all:hover::after{scale:1.1}
 #app .viewer.nova{animation:entra .45s cubic-bezier(.2,.8,.2,1)}
 #app .card.hit{animation:acerto .8s ease!important}
 #app .card.miss{animation:erro .5s ease!important}
@@ -1280,6 +1277,10 @@ header :not(.rainbow):not(#_),#app :not(#_),#desemp :not(#_){color:#fff!importan
 header .voz-vol::-webkit-slider-thumb{background:#fff!important}
 :focus-visible{outline-color:#fff!important}
 #app textarea::placeholder{color:#cfeaea!important;-webkit-text-fill-color:#cfeaea;opacity:1}
+
+/* recorde embaixo do texto do cartão: não cobre etiqueta, título nem desenho */
+#app .subject .film:not(#_){display:flex!important;flex-direction:column;align-items:flex-start}
+#app .subject .best:not(#_){position:static!important;order:1;margin-top:10px;white-space:nowrap}
 </style>
 
 <main class="wrap">
