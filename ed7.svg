@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="ed7-myo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cc5a64"/>
+      <stop offset="100%" stop-color="#9a303b"/>
+    </linearGradient>
+    <radialGradient id="ed7-ovary" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f8e5dc"/>
+      <stop offset="100%" stop-color="#d6b2a8"/>
+    </radialGradient>
+    <linearGradient id="ed7-thy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#de6d62"/>
+      <stop offset="100%" stop-color="#9e342a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Endocrine Inset: Thyroid in front of Trachea (Top Right) -->
+  <g id="ed7-endocrine" transform="translate(138, 14)">
+    <!-- Cartilaginous Tracheal Rings -->
+    <g stroke="#1b3546" stroke-width="1.2" fill="#e8edf2">
+      <rect x="10" y="2" width="28" height="5" rx="2"/>
+      <rect x="10" y="9" width="28" height="5" rx="2"/>
+      <rect x="10" y="16" width="28" height="5" rx="2"/>
+      <rect x="10" y="23" width="28" height="5" rx="2"/>
+      <rect x="10" y="30" width="28" height="5" rx="2"/>
+    </g>
+    <!-- Butterfly Thyroid Gland (Right lobe, thin Isthmus, Left lobe) -->
+    <path d="M8,6 C4,12 3,24 6,32 C9,38 15,35 17,28 C20,28 28,28 31,28 C33,35 39,38 42,32 C45,24 44,12 40,6 C37,12 34,21 31,22 C27,22 21,22 17,22 C14,21 11,12 8,6 Z" fill="url(#ed7-thy)" stroke="#1b3546" stroke-width="1.6"/>
+    <!-- Thyroid Texture -->
+    <path d="M7,18 C9,22 10,28 10,30 M39,18 C37,22 36,28 36,30" stroke="#751f17" stroke-width="1.1"/>
+  </g>
+
+  <!-- Broad Ligament Sheet (Faint background wash) -->
+  <path d="M42,118 C40,144 68,154 74,158 L122,158 C128,154 156,144 154,118 C138,110 58,110 42,118 Z" fill="#faebee" opacity="0.8"/>
+
+  <!-- Ovaries & Ovarian Ligaments -->
+  <!-- Left Ovary & Ligament -->
+  <path d="M76,122 C64,121 54,124 50,126" fill="none" stroke="#99575e" stroke-width="2.2"/>
+  <ellipse cx="44" cy="126" rx="10" ry="7" transform="rotate(-15 44 126)" fill="url(#ed7-ovary)" stroke="#1b3546" stroke-width="1.8"/>
+  <!-- Right Ovary & Ligament -->
+  <path d="M120,122 C132,121 142,124 146,126" fill="none" stroke="#99575e" stroke-width="2.2"/>
+  <ellipse cx="152" cy="126" rx="10" ry="7" transform="rotate(15 152 126)" fill="url(#ed7-ovary)" stroke="#1b3546" stroke-width="1.8"/>
+
+  <!-- Left Uterine Tube (Intact Side: Isthmus -> Ampulla -> Infundibulum with Fimbriae) -->
+  <path d="M76,112 C58,106 38,94 25,102 C17,108 14,118 16,124" fill="none" stroke="#e38f93" stroke-width="5" stroke-linecap="round"/>
+  <path d="M76,112 C58,106 38,94 25,102 C17,108 14,118 16,124" fill="none" stroke="#1b3546" stroke-width="2" stroke-linecap="round"/>
+  <!-- Fimbriae spreading over left ovary -->
+  <path d="M16,124 C11,126 10,131 14,133 M16,127 C13,131 16,135 19,135 M18,125 C20,129 23,132 25,130" stroke="#1b3546" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Right Uterine Tube -->
+  <path d="M120,112 C138,106 158,94 171,102 C179,108 182,118 180,124" fill="none" stroke="#e38f93" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120,112 C138,106 158,94 171,102 C179,108 182,118 180,124" fill="none" stroke="#1b3546" stroke-width="2" stroke-linecap="round"/>
+  <!-- Fimbriae Right -->
+  <path d="M180,124 C185,126 186,131 182,133 M180,127 C183,131 180,135 177,135 M178,125 C176,129 173,132 171,130" stroke="#1b3546" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- UTERUS: Left Half Intact (Perimetrium), Right Half Coronal Section -->
+  <!-- Left Half Intact (External view) -->
+  <path d="M98,102 C82,102 74,108 74,120 C74,130 84,140 86,150 C87,156 88,162 88,168 L98,168 Z" fill="#eb9ca0" stroke="#1b3546" stroke-width="2.2"/>
+  <!-- Perimetrium Curve Highlight -->
+  <path d="M80,114 C78,122 84,132 86,144" fill="none" stroke="#f6c9cb" stroke-width="1.5"/>
+
+  <!-- Right Half Coronal Section: Cut Myometrium -->
+  <path d="M98,102 C114,102 122,108 122,120 C122,130 112,140 110,150 C109,156 108,162 108,168 L98,168 Z" fill="url(#ed7-myo)" stroke="#1b3546" stroke-width="2.2"/>
+  <!-- Myometrial Whorled Muscle Fibers Hatching -->
+  <path d="M104,108 C110,111 116,115 116,121 M103,119 C108,123 113,128 112,135 M102,136 C105,141 108,147 107,152" stroke="#68151e" stroke-width="1.3"/>
+
+  <!-- Triangular Endometrial Cavity & Internal Os -->
+  <path d="M98,108 C104,108 108,110 108,115 C104,125 101,132 100,142 L98,142 Z" fill="#fff3f4" stroke="#1b3546" stroke-width="1.6"/>
+
+  <!-- Cervical Canal with Plicae Palmatae (Arbor Vitae Uteri) -->
+  <path d="M98,142 L100,142 C101,148 101,154 100,158 L98,158 Z" fill="#f8dade" stroke="#1b3546" stroke-width="1.4"/>
+  <path d="M98,146 L100,145 M98,150 L100,149 M98,154 L100,153" stroke="#aa3a45" stroke-width="1"/>
+
+  <!-- Vagina, Vaginal Fornix & Rugae -->
+  <path d="M84,166 C84,173 84,183 84,190 L112,190 C112,183 112,173 112,166 C108,168 103,169 98,169 C93,169 88,168 84,166 Z" fill="#dc8a91" stroke="#1b3546" stroke-width="2.2"/>
+  <path d="M89,174 C93,176 103,176 107,174 M89,182 C94,184 102,184 107,182" stroke="#1b3546" stroke-width="1.3"/>
+
+  <!-- Midline Cut Indicator Line -->
+  <path d="M98,101 L98,168" stroke="#1b3546" stroke-width="1.5" stroke-dasharray="3,1.5"/>
+</svg>

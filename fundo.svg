@@ -1,0 +1,1120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <!-- Atmospheric & architectural gradients -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe8f8"/>
+      <stop offset="55%" stop-color="#e5f3fb"/>
+      <stop offset="100%" stop-color="#f7fbfd"/>
+    </linearGradient>
+    <linearGradient id="ceilGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6edf3"/>
+      <stop offset="55%" stop-color="#f2f6fa"/>
+      <stop offset="100%" stop-color="#fafcfd"/>
+    </linearGradient>
+    <linearGradient id="backWallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f8fb"/>
+      <stop offset="55%" stop-color="#edf3f7"/>
+      <stop offset="100%" stop-color="#e2e9ef"/>
+    </linearGradient>
+    <linearGradient id="leftWallGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3eaf0"/>
+      <stop offset="65%" stop-color="#eff4f8"/>
+      <stop offset="100%" stop-color="#f7fafc"/>
+    </linearGradient>
+    <linearGradient id="rightWallGrad" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#e1e8ee"/>
+      <stop offset="65%" stop-color="#eef3f7"/>
+      <stop offset="100%" stop-color="#f7fafc"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef3f6"/>
+      <stop offset="28%" stop-color="#e6ecf0"/>
+      <stop offset="70%" stop-color="#dce3e9"/>
+      <stop offset="100%" stop-color="#d2dbe2"/>
+    </linearGradient>
+    <linearGradient id="floorDaylight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
+      <stop offset="45%" stop-color="#f7fbff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aluFrame" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b8c2cc"/>
+      <stop offset="45%" stop-color="#dce3e9"/>
+      <stop offset="100%" stop-color="#9faab5"/>
+    </linearGradient>
+    <linearGradient id="aluHoriz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce3e9"/>
+      <stop offset="50%" stop-color="#c3ccd5"/>
+      <stop offset="100%" stop-color="#9ca7b2"/>
+    </linearGradient>
+    <linearGradient id="projScreenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f7f9"/>
+      <stop offset="15%" stop-color="#fcfdfe"/>
+      <stop offset="88%" stop-color="#f7f9fb"/>
+      <stop offset="100%" stop-color="#e8eef3"/>
+    </linearGradient>
+    <linearGradient id="ledLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f9ff"/>
+    </linearGradient>
+    <!-- Foliage gradients -->
+    <linearGradient id="treeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbe2c5"/>
+      <stop offset="100%" stop-color="#b2d0ad"/>
+    </linearGradient>
+    <linearGradient id="treeMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b7d8a8"/>
+      <stop offset="100%" stop-color="#8bb682"/>
+    </linearGradient>
+    <linearGradient id="treeSun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cde5b7"/>
+      <stop offset="100%" stop-color="#9cc58e"/>
+    </linearGradient>
+    <!-- Stainless steel gradients -->
+    <linearGradient id="steelRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c6d0d9"/>
+      <stop offset="22%" stop-color="#eef3f7"/>
+      <stop offset="48%" stop-color="#d2dce4"/>
+      <stop offset="76%" stop-color="#f5f8fb"/>
+      <stop offset="100%" stop-color="#b6c2cd"/>
+    </linearGradient>
+    <linearGradient id="steelDishL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dde5ec"/>
+      <stop offset="35%" stop-color="#f1f5f9"/>
+      <stop offset="68%" stop-color="#cad5df"/>
+      <stop offset="100%" stop-color="#e3eaf0"/>
+    </linearGradient>
+    <linearGradient id="steelDishR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce4eb"/>
+      <stop offset="35%" stop-color="#f2f6fa"/>
+      <stop offset="68%" stop-color="#c9d4de"/>
+      <stop offset="100%" stop-color="#e2e9ef"/>
+    </linearGradient>
+    <linearGradient id="steelApron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8e1e8"/>
+      <stop offset="30%" stop-color="#c2cdd6"/>
+      <stop offset="78%" stop-color="#aab7c3"/>
+      <stop offset="100%" stop-color="#8d9ba8"/>
+    </linearGradient>
+    <linearGradient id="steelSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a8b5c1"/>
+      <stop offset="50%" stop-color="#bcc7d2"/>
+      <stop offset="100%" stop-color="#93a1ae"/>
+    </linearGradient>
+    <linearGradient id="steelLeg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8e9ba8"/>
+      <stop offset="32%" stop-color="#e4ebf1"/>
+      <stop offset="58%" stop-color="#b4c0cb"/>
+      <stop offset="100%" stop-color="#7c8996"/>
+    </linearGradient>
+    <linearGradient id="steelStoolTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f7fa"/>
+      <stop offset="40%" stop-color="#d5dfe7"/>
+      <stop offset="72%" stop-color="#eef3f7"/>
+      <stop offset="100%" stop-color="#aebac6"/>
+    </linearGradient>
+    <linearGradient id="steelSpec" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- White bench & furniture gradients -->
+    <linearGradient id="benchTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ebf1f5"/>
+    </linearGradient>
+    <linearGradient id="benchFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce4eb"/>
+      <stop offset="100%" stop-color="#c4cfd9"/>
+    </linearGradient>
+    <linearGradient id="chairBlack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e5660"/>
+      <stop offset="45%" stop-color="#323840"/>
+      <stop offset="100%" stop-color="#22272d"/>
+    </linearGradient>
+    <!-- Shelves, door, fire extinguisher & anatomical gradients -->
+    <linearGradient id="shelfBoard" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b9c2cb"/>
+      <stop offset="55%" stop-color="#cfd6dd"/>
+      <stop offset="100%" stop-color="#a5b0ba"/>
+    </linearGradient>
+    <linearGradient id="shelfPost" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b96a1"/>
+      <stop offset="50%" stop-color="#aeb8c2"/>
+      <stop offset="100%" stop-color="#7c8792"/>
+    </linearGradient>
+    <linearGradient id="doorGrey" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b9c2cb"/>
+      <stop offset="50%" stop-color="#c6cfd7"/>
+      <stop offset="100%" stop-color="#a8b2bc"/>
+    </linearGradient>
+    <linearGradient id="doorGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5eef4"/>
+      <stop offset="100%" stop-color="#cfdce5"/>
+    </linearGradient>
+    <linearGradient id="extRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a82c26"/>
+      <stop offset="28%" stop-color="#de4a42"/>
+      <stop offset="44%" stop-color="#f18b85"/>
+      <stop offset="68%" stop-color="#c93932"/>
+      <stop offset="100%" stop-color="#8b211c"/>
+    </linearGradient>
+    <linearGradient id="muscleRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b45650"/>
+      <stop offset="42%" stop-color="#d2736c"/>
+      <stop offset="78%" stop-color="#be5d56"/>
+      <stop offset="100%" stop-color="#96423d"/>
+    </linearGradient>
+    <linearGradient id="columnFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5f8fb"/>
+      <stop offset="100%" stop-color="#e5ecf2"/>
+    </linearGradient>
+    <!-- Speckled light granite floor pattern -->
+    <pattern id="granitePattern" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="none"/>
+      <g fill="#9aa6b2" opacity="0.22">
+        <circle cx="11" cy="15" r="1.4"/><circle cx="37" cy="9" r="1.1"/><circle cx="64" cy="22" r="1.6"/>
+        <circle cx="93" cy="14" r="1.2"/><circle cx="112" cy="31" r="1.5"/><circle cx="22" cy="43" r="1.3"/>
+        <circle cx="51" cy="49" r="1.1"/><circle cx="81" cy="39" r="1.7"/><circle cx="104" cy="58" r="1.2"/>
+        <circle cx="14" cy="74" r="1.5"/><circle cx="42" cy="68" r="1.2"/><circle cx="69" cy="79" r="1.4"/>
+        <circle cx="96" cy="86" r="1.6"/><circle cx="115" cy="98" r="1.1"/><circle cx="28" cy="102" r="1.5"/>
+        <circle cx="58" cy="111" r="1.3"/><circle cx="84" cy="108" r="1.2"/><circle cx="7" cy="114" r="1.1"/>
+      </g>
+      <g fill="#7c8791" opacity="0.14">
+        <rect x="26" y="25" width="2.2" height="1.5" rx="0.6"/>
+        <rect x="75" y="12" width="2" height="1.8" rx="0.6"/>
+        <rect x="92" y="48" width="2.4" height="1.4" rx="0.6"/>
+        <rect x="33" y="83" width="2" height="1.6" rx="0.6"/>
+        <rect x="61" y="61" width="2.2" height="1.5" rx="0.6"/>
+        <rect x="108" y="75" width="1.9" height="1.7" rx="0.6"/>
+        <rect x="18" y="92" width="2.1" height="1.4" rx="0.6"/>
+        <rect x="74" y="96" width="2.3" height="1.5" rx="0.6"/>
+      </g>
+      <g fill="#ffffff" opacity="0.45">
+        <circle cx="19" cy="29" r="1.3"/><circle cx="48" cy="17" r="1.2"/><circle cx="87" cy="28" r="1.4"/>
+        <circle cx="56" cy="38" r="1.1"/><circle cx="13" cy="58" r="1.3"/><circle cx="73" cy="53" r="1.2"/>
+        <circle cx="99" cy="69" r="1.4"/><circle cx="36" cy="95" r="1.3"/><circle cx="89" cy="114" r="1.2"/>
+      </g>
+      <g fill="#b8afa6" opacity="0.16">
+        <circle cx="45" cy="32" r="1.5"/><circle cx="106" cy="21" r="1.3"/><circle cx="29" cy="61" r="1.4"/>
+        <circle cx="67" cy="91" r="1.6"/><circle cx="11" cy="87" r="1.2"/><circle cx="94" cy="74" r="1.3"/>
+      </g>
+    </pattern>
+    <!-- Soft lighting & shadow filters -->
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="floorShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="ledGlow" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="treeSoft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <clipPath id="windowClip">
+      <rect x="434" y="244" width="1032" height="252"/>
+    </clipPath>
+
+    <!-- Reusable anatomical models (NO skeletons/bones) -->
+    <!-- Anatomical torso model on white base -->
+    <g id="model-torso">
+      <ellipse cx="0" cy="2" rx="18" ry="4.5" fill="#7d8c9a" opacity="0.22"/>
+      <polygon points="-16,2 16,2 19,-4 -19,-4" fill="#d9e1e8"/>
+      <rect x="-19" y="-8" width="38" height="4.5" rx="1" fill="#f7fafc" stroke="#c3cdd6" stroke-width="0.7"/>
+      <path d="M-14,-8 L-15,-40 Q-16,-48 -20,-50 L-12,-56 L-6,-58 L-5,-64 L5,-64 L6,-58 L12,-56 L20,-50 Q16,-48 15,-40 L14,-8 Z" fill="#ebd6c8" stroke="#bfa797" stroke-width="0.7"/>
+      <!-- Open organ cavity: lungs, heart, liver, stomach, intestines -->
+      <path d="M-11,-50 Q-12,-34 -10,-12 L10,-12 Q12,-34 11,-50 Q0,-53 -11,-50 Z" fill="#c77a74" opacity="0.35"/>
+      <ellipse cx="-6.5" cy="-41" rx="4.5" ry="9" fill="#df9b97"/>
+      <ellipse cx="6.5" cy="-41" rx="4.5" ry="9" fill="#df9b97"/>
+      <path d="M-2,-44 C3,-47 7,-41 2,-35 C-1,-32 -5,-38 -2,-44 Z" fill="#c44d4a"/>
+      <path d="M-9,-31 C-4,-33 3,-32 1,-26 C-3,-25 -8,-25 -9,-31 Z" fill="#a86252"/>
+      <path d="M1,-30 C6,-31 9,-26 7,-22 C4,-21 0,-24 1,-30 Z" fill="#dfa87c"/>
+      <path d="M-8,-22 Q-4,-24 0,-21 Q4,-24 8,-21 Q9,-14 0,-13 Q-9,-14 -8,-22 Z" fill="#d89e89"/>
+      <path d="M-6,-18 Q0,-15 6,-18 M-5,-15 Q0,-13 5,-15" fill="none" stroke="#b97b68" stroke-width="1"/>
+      <rect x="-2.5" y="-58" width="5" height="9" rx="2" fill="#d6918a"/>
+    </g>
+
+    <!-- Anatomical heart model on white stand -->
+    <g id="model-heart">
+      <ellipse cx="0" cy="2" rx="13" ry="3.5" fill="#7d8c9a" opacity="0.22"/>
+      <rect x="-12" y="-4" width="24" height="4.5" rx="1.2" fill="#f5f8fa" stroke="#c3cdd6" stroke-width="0.7"/>
+      <rect x="-1.5" y="-14" width="3" height="10" fill="#b7c3ce"/>
+      <!-- Great vessels -->
+      <path d="M-6,-32 L-6,-42 L-2,-42 L-2,-33 Z" fill="#608db7"/>
+      <path d="M-2,-33 C-2,-45 8,-45 8,-34 L4,-34 C4,-39 1,-39 1,-33 Z" fill="#c94f4b"/>
+      <path d="M1,-31 L9,-36 L11,-32 L3,-27 Z" fill="#6b96bf"/>
+      <!-- Ventricles & atria -->
+      <path d="M-8,-31 C-13,-24 -8,-12 1,-10 C9,-11 13,-22 9,-30 C5,-35 -4,-35 -8,-31 Z" fill="#c8534f" stroke="#9e3b38" stroke-width="0.7"/>
+      <path d="M-3,-30 C0,-24 2,-17 0,-11" fill="none" stroke="#5d8ab5" stroke-width="1.4"/>
+      <path d="M1,-29 C4,-23 5,-17 3,-12" fill="none" stroke="#e4807b" stroke-width="1.1"/>
+    </g>
+
+    <!-- Anatomical brain model on white stand -->
+    <g id="model-brain">
+      <ellipse cx="0" cy="2" rx="13" ry="3.5" fill="#7d8c9a" opacity="0.22"/>
+      <rect x="-12" y="-4" width="24" height="4.5" rx="1.2" fill="#f5f8fa" stroke="#c3cdd6" stroke-width="0.7"/>
+      <rect x="-1.4" y="-13" width="2.8" height="9" fill="#bcc7d1"/>
+      <path d="M-1,-11 L2,-19 L6,-17 L2,-10 Z" fill="#d9b7ae"/>
+      <ellipse cx="7" cy="-18" rx="6.5" ry="4.5" fill="#cfa399" stroke="#b3887e" stroke-width="0.6"/>
+      <path d="M-14,-24 C-15,-34 -6,-39 4,-38 C14,-37 17,-29 15,-21 C12,-17 5,-17 -1,-18 C-8,-18 -13,-19 -14,-24 Z" fill="#e5c1b8" stroke="#be978d" stroke-width="0.8"/>
+      <path d="M-9,-31 Q-4,-28 -7,-23 M-2,-34 Q3,-29 -1,-24 M5,-34 Q10,-30 6,-24 M-8,-25 Q0,-23 9,-25" fill="none" stroke="#ba9187" stroke-width="1" stroke-linecap="round"/>
+    </g>
+
+    <!-- Anatomical sectioned kidney / organ model -->
+    <g id="model-organ">
+      <ellipse cx="0" cy="2" rx="12" ry="3" fill="#7d8c9a" opacity="0.2"/>
+      <rect x="-11" y="-4" width="22" height="4" rx="1" fill="#f5f8fa" stroke="#c3cdd6" stroke-width="0.7"/>
+      <rect x="-1.3" y="-13" width="2.6" height="9" fill="#b7c3ce"/>
+      <path d="M-7,-34 C-13,-31 -13,-15 -6,-12 C0,-10 7,-14 7,-19 C7,-22 3,-23 3,-25 C3,-27 7,-28 7,-31 C7,-35 -1,-37 -7,-34 Z" fill="#b9635d" stroke="#8e4742" stroke-width="0.7"/>
+      <path d="M-5,-30 C-9,-28 -9,-18 -5,-16 C-2,-15 1,-18 1,-23 C1,-28 -2,-31 -5,-30 Z" fill="#e1ada5"/>
+      <path d="M2,-25 L10,-25 M2,-23 L9,-20" stroke="#5f8cb5" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Clear plastic lab boxes with coloured lids -->
+    <g id="box-teal">
+      <polygon points="-24,0 24,0 22,-22 -22,-22" fill="#eef5f9" fill-opacity="0.62" stroke="#b6c6d2" stroke-width="0.9"/>
+      <rect x="-15" y="-15" width="12" height="11" rx="2" fill="#d9e4ec" opacity="0.6"/>
+      <rect x="2" y="-13" width="13" height="9" rx="2" fill="#cfe0e5" opacity="0.6"/>
+      <path d="M-21,-19 L-14,-3" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+      <rect x="-25" y="-26" width="50" height="5.5" rx="1.5" fill="#5aa8ad" stroke="#478b90" stroke-width="0.7"/>
+      <rect x="-24" y="-25.5" width="48" height="1.5" fill="#82c6ca" opacity="0.65"/>
+      <rect x="-22" y="-22" width="5" height="4" rx="0.8" fill="#468b90"/>
+      <rect x="17" y="-22" width="5" height="4" rx="0.8" fill="#468b90"/>
+    </g>
+    <g id="box-blue">
+      <polygon points="-24,0 24,0 22,-22 -22,-22" fill="#eef5f9" fill-opacity="0.62" stroke="#b6c6d2" stroke-width="0.9"/>
+      <ellipse cx="-6" cy="-9" rx="9" ry="6" fill="#d3dfe9" opacity="0.6"/>
+      <ellipse cx="9" cy="-8" rx="7" ry="5" fill="#dce6ef" opacity="0.55"/>
+      <path d="M-20,-19 L-13,-3" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+      <rect x="-25" y="-26" width="50" height="5.5" rx="1.5" fill="#5b8ec4" stroke="#4672a1" stroke-width="0.7"/>
+      <rect x="-24" y="-25.5" width="48" height="1.5" fill="#87b3e0" opacity="0.65"/>
+      <rect x="-22" y="-22" width="5" height="4" rx="0.8" fill="#4672a1"/>
+      <rect x="17" y="-22" width="5" height="4" rx="0.8" fill="#4672a1"/>
+    </g>
+    <g id="box-amber">
+      <polygon points="-24,0 24,0 22,-22 -22,-22" fill="#eef5f9" fill-opacity="0.62" stroke="#b6c6d2" stroke-width="0.9"/>
+      <rect x="-16" y="-14" width="16" height="10" rx="2" fill="#e5dfd2" opacity="0.6"/>
+      <rect x="4" y="-12" width="12" height="8" rx="2" fill="#d9e2ea" opacity="0.55"/>
+      <path d="M-20,-19 L-13,-3" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+      <rect x="-25" y="-26" width="50" height="5.5" rx="1.5" fill="#dfb152" stroke="#b88e37" stroke-width="0.7"/>
+      <rect x="-24" y="-25.5" width="48" height="1.5" fill="#f1cf84" opacity="0.65"/>
+      <rect x="-22" y="-22" width="5" height="4" rx="0.8" fill="#b88e37"/>
+      <rect x="17" y="-22" width="5" height="4" rx="0.8" fill="#b88e37"/>
+    </g>
+    <g id="box-coral">
+      <polygon points="-24,0 24,0 22,-22 -22,-22" fill="#eef5f9" fill-opacity="0.62" stroke="#b6c6d2" stroke-width="0.9"/>
+      <ellipse cx="0" cy="-9" rx="14" ry="6" fill="#e6d6d6" opacity="0.58"/>
+      <path d="M-20,-19 L-13,-3" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+      <rect x="-25" y="-26" width="50" height="5.5" rx="1.5" fill="#d76d66" stroke="#b1504a" stroke-width="0.7"/>
+      <rect x="-24" y="-25.5" width="48" height="1.5" fill="#ea9791" opacity="0.65"/>
+      <rect x="-22" y="-22" width="5" height="4" rx="0.8" fill="#b1504a"/>
+      <rect x="17" y="-22" width="5" height="4" rx="0.8" fill="#b1504a"/>
+    </g>
+    <g id="box-green">
+      <polygon points="-24,0 24,0 22,-22 -22,-22" fill="#eef5f9" fill-opacity="0.62" stroke="#b6c6d2" stroke-width="0.9"/>
+      <rect x="-15" y="-14" width="28" height="10" rx="3" fill="#d7e4dc" opacity="0.58"/>
+      <path d="M-20,-19 L-13,-3" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+      <rect x="-25" y="-26" width="50" height="5.5" rx="1.5" fill="#70aa7a" stroke="#53885c" stroke-width="0.7"/>
+      <rect x="-24" y="-25.5" width="48" height="1.5" fill="#9bcba3" opacity="0.65"/>
+      <rect x="-22" y="-22" width="5" height="4" rx="0.8" fill="#53885c"/>
+      <rect x="17" y="-22" width="5" height="4" rx="0.8" fill="#53885c"/>
+    </g>
+
+    <!-- Round stainless-steel laboratory stool (origin at floor center) -->
+    <g id="steel-stool">
+      <ellipse cx="0" cy="4" rx="44" ry="11" fill="#58697a" opacity="0.18" filter="url(#softShadow)"/>
+      <!-- Back legs -->
+      <path d="M-19,-118 L-30,-4" stroke="url(#steelLeg)" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M19,-118 L30,-4" stroke="url(#steelLeg)" stroke-width="5.5" stroke-linecap="round"/>
+      <ellipse cx="-30" cy="-2" rx="4.5" ry="2.2" fill="#414952"/>
+      <ellipse cx="30" cy="-2" rx="4.5" ry="2.2" fill="#414952"/>
+      <!-- Circular footrest ring -->
+      <ellipse cx="0" cy="-42" rx="31" ry="8.5" fill="none" stroke="#98a5b2" stroke-width="4.2"/>
+      <ellipse cx="0" cy="-42.8" rx="31" ry="8.5" fill="none" stroke="#eef3f7" stroke-width="1.3" opacity="0.85"/>
+      <!-- Front legs -->
+      <path d="M-24,-114 L-36,5" stroke="url(#steelLeg)" stroke-width="6.2" stroke-linecap="round"/>
+      <path d="M24,-114 L36,5" stroke="url(#steelLeg)" stroke-width="6.2" stroke-linecap="round"/>
+      <ellipse cx="-36" cy="7" rx="5" ry="2.5" fill="#3a4149"/>
+      <ellipse cx="36" cy="7" rx="5" ry="2.5" fill="#3a4149"/>
+      <!-- Under-seat collar -->
+      <ellipse cx="0" cy="-115" rx="28" ry="8" fill="#9ba7b4"/>
+      <!-- Stainless round seat rim & dished top -->
+      <path d="M-38,-126 L-38,-118 A38,12 0 0,0 38,-118 L38,-126 Z" fill="url(#steelApron)"/>
+      <ellipse cx="0" cy="-126" rx="38" ry="12.5" fill="url(#steelStoolTop)" stroke="#9aa7b4" stroke-width="1.1"/>
+      <ellipse cx="0" cy="-126.5" rx="31" ry="9.5" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.72"/>
+      <path d="M-25,-129 Q-4,-135 20,-130" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+    </g>
+
+    <!-- Black ergonomic lab chair (origin at floor center) -->
+    <g id="black-chair">
+      <ellipse cx="0" cy="2" rx="26" ry="7" fill="#526273" opacity="0.18"/>
+      <!-- 5-star caster base -->
+      <path d="M0,-14 L-22,1 M0,-14 L22,1 M0,-14 L-12,-4 M0,-14 L12,-4 M0,-14 L0,4" stroke="#394048" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="-22" cy="2" r="2.6" fill="#252a30"/>
+      <circle cx="22" cy="2" r="2.6" fill="#252a30"/>
+      <circle cx="0" cy="5" r="2.6" fill="#252a30"/>
+      <!-- Chrome pneumatic stem -->
+      <rect x="-3" y="-56" width="6" height="44" fill="url(#steelLeg)"/>
+      <!-- Seat cushion -->
+      <ellipse cx="0" cy="-58" rx="24" ry="7.5" fill="url(#chairBlack)"/>
+      <ellipse cx="0" cy="-60" rx="22" ry="6" fill="#3c434d"/>
+      <!-- Backrest spine & curved backrest -->
+      <path d="M0,-58 L0,-86" stroke="#2c3138" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="-21" y="-108" width="42" height="26" rx="8" fill="url(#chairBlack)" stroke="#23282e" stroke-width="0.9"/>
+      <path d="M-15,-103 Q0,-106 15,-103" fill="none" stroke="#636d79" stroke-width="1.3" opacity="0.65"/>
+    </g>
+
+    <!-- Black high lab stool (origin at floor center) -->
+    <g id="black-high-stool">
+      <ellipse cx="0" cy="2" rx="22" ry="6" fill="#526273" opacity="0.18"/>
+      <path d="M-11,-92 L-19,0 M11,-92 L19,0 M-14,-90 L-22,4 M14,-90 L22,4" stroke="#343a42" stroke-width="3.2" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-34" rx="18" ry="4.8" fill="none" stroke="#b8c3ce" stroke-width="2.5"/>
+      <path d="M-21,-97 L-21,-90 A21,6.5 0 0,0 21,-90 L21,-97 Z" fill="#252a30"/>
+      <ellipse cx="0" cy="-97" rx="21" ry="6.8" fill="url(#chairBlack)"/>
+      <path d="M-13,-99 Q0,-102 13,-99" fill="none" stroke="#646e7a" stroke-width="1.3" opacity="0.6"/>
+    </g>
+  </defs>
+
+  <!-- ==================== LAYER 1: EXTERIOR SKY & DAYLIGHT TREES ==================== -->
+  <g id="exterior-view" clip-path="url(#windowClip)">
+    <rect x="430" y="240" width="1040" height="260" fill="url(#skyGrad)"/>
+    <!-- Soft distant sunlit haze & subtle horizon greenery -->
+    <path d="M430,455 Q580,432 740,446 Q920,460 1120,442 Q1300,428 1470,448 L1470,500 L430,500 Z" fill="#d9ebd5" opacity="0.72"/>
+    <!-- Left-side lush daylight trees -->
+    <g filter="url(#treeSoft)">
+      <path d="M475,500 L482,360 M482,415 L455,380 M482,395 L515,365" stroke="#8a7c70" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+      <path d="M625,500 L620,375 M621,425 L595,392 M621,412 L652,388" stroke="#8a7c70" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+      <ellipse cx="472" cy="342" rx="84" ry="72" fill="url(#treeMid)" opacity="0.9"/>
+      <ellipse cx="545" cy="375" rx="76" ry="64" fill="url(#treeFar)" opacity="0.88"/>
+      <ellipse cx="618" cy="355" rx="88" ry="68" fill="url(#treeMid)" opacity="0.88"/>
+      <ellipse cx="495" cy="318" rx="64" ry="50" fill="url(#treeSun)" opacity="0.85"/>
+      <ellipse cx="655" cy="336" rx="62" ry="48" fill="url(#treeSun)" opacity="0.82"/>
+      <ellipse cx="732" cy="392" rx="78" ry="56" fill="url(#treeFar)" opacity="0.75"/>
+      <ellipse cx="568" cy="418" rx="92" ry="48" fill="#a2c696" opacity="0.78"/>
+    </g>
+    <!-- Soft airy middle-distance foliage (kept light & calm behind quiz) -->
+    <g filter="url(#treeSoft)" opacity="0.55">
+      <ellipse cx="835" cy="415" rx="72" ry="46" fill="url(#treeFar)"/>
+      <ellipse cx="965" cy="426" rx="88" ry="42" fill="#d0e5cb"/>
+      <ellipse cx="1095" cy="408" rx="78" ry="48" fill="url(#treeFar)"/>
+    </g>
+    <!-- Right-side lush daylight trees -->
+    <g filter="url(#treeSoft)">
+      <path d="M1268,500 L1274,370 M1272,422 L1246,390 M1273,405 L1305,378" stroke="#8a7c70" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+      <path d="M1412,500 L1405,352 M1408,410 L1378,376 M1406,392 L1438,364" stroke="#8a7c70" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+      <ellipse cx="1222" cy="382" rx="78" ry="58" fill="url(#treeFar)" opacity="0.82"/>
+      <ellipse cx="1295" cy="352" rx="86" ry="68" fill="url(#treeMid)" opacity="0.88"/>
+      <ellipse cx="1398" cy="340" rx="92" ry="74" fill="url(#treeMid)" opacity="0.92"/>
+      <ellipse cx="1272" cy="326" rx="62" ry="46" fill="url(#treeSun)" opacity="0.82"/>
+      <ellipse cx="1384" cy="312" rx="68" ry="50" fill="url(#treeSun)" opacity="0.88"/>
+      <ellipse cx="1342" cy="418" rx="96" ry="48" fill="#a1c595" opacity="0.78"/>
+    </g>
+    <!-- Subtle sunlit sky wash across glass -->
+    <rect x="430" y="240" width="1040" height="260" fill="#ffffff" opacity="0.16"/>
+  </g>
+
+  <!-- ==================== LAYER 2: ROOM ARCHITECTURE (ONE-POINT VP 960,385) ==================== -->
+  <!-- Drop Ceiling -->
+  <polygon points="0,0 1920,0 1920,85 1520,210 400,210 0,85" fill="url(#ceilGrad)"/>
+  <!-- Acoustic drop-ceiling perspective grid -->
+  <g stroke="#cdd6df" stroke-width="1.2" opacity="0.8">
+    <!-- Radial longitudinal T-bars toward VP (960,385) -->
+    <line x1="400" y1="210" x2="0" y2="85"/>
+    <line x1="512" y1="210" x2="10" y2="0"/>
+    <line x1="624" y1="210" x2="255" y2="0"/>
+    <line x1="736" y1="210" x2="500" y2="0"/>
+    <line x1="848" y1="210" x2="745" y2="0"/>
+    <line x1="960" y1="210" x2="960" y2="0"/>
+    <line x1="1072" y1="210" x2="1175" y2="0"/>
+    <line x1="1184" y1="210" x2="1420" y2="0"/>
+    <line x1="1296" y1="210" x2="1665" y2="0"/>
+    <line x1="1408" y1="210" x2="1910" y2="0"/>
+    <line x1="1520" y1="210" x2="1920" y2="85"/>
+    <!-- Horizontal foreshortened cross T-bars -->
+    <line x1="330" y1="188" x2="1590" y2="188"/>
+    <line x1="246" y1="162" x2="1674" y2="162"/>
+    <line x1="144" y1="130" x2="1776" y2="130"/>
+    <line x1="16" y1="90" x2="1904" y2="90"/>
+    <line x1="0" y1="42" x2="1920" y2="42"/>
+  </g>
+
+  <!-- Long recessed LED ceiling lamps (two perspective rows + back strip) -->
+  <g id="ceiling-leds">
+    <!-- Ambient soft glow halos -->
+    <g filter="url(#ledGlow)" opacity="0.65">
+      <polygon points="562,190 618,190 582,164 514,164" fill="#ffffff"/>
+      <polygon points="484,154 558,154 494,112 396,112" fill="#ffffff"/>
+      <polygon points="348,96 462,96 362,28 214,28" fill="#ffffff"/>
+      <polygon points="1302,190 1358,190 1406,164 1338,164" fill="#ffffff"/>
+      <polygon points="1362,154 1436,154 1524,112 1426,112" fill="#ffffff"/>
+      <polygon points="1458,96 1572,96 1706,28 1558,28" fill="#ffffff"/>
+      <polygon points="828,186 1092,186 1110,174 810,174" fill="#ffffff"/>
+    </g>
+    <!-- Crisp LED panel fixtures -->
+    <!-- Left row (far, mid, near) -->
+    <polygon points="564,188 616,188 580,164 518,164" fill="url(#ledLight)" stroke="#c5d1dc" stroke-width="1.5"/>
+    <polygon points="486,152 556,152 494,112 402,112" fill="url(#ledLight)" stroke="#c2ced9" stroke-width="1.8"/>
+    <polygon points="354,94 460,94 364,30 226,30" fill="url(#ledLight)" stroke="#becad6" stroke-width="2.2"/>
+    <!-- Right row (far, mid, near) -->
+    <polygon points="1304,188 1356,188 1402,164 1340,164" fill="url(#ledLight)" stroke="#c5d1dc" stroke-width="1.5"/>
+    <polygon points="1364,152 1434,152 1518,112 1426,112" fill="url(#ledLight)" stroke="#c2ced9" stroke-width="1.8"/>
+    <polygon points="1460,94 1566,94 1694,30 1556,30" fill="url(#ledLight)" stroke="#becad6" stroke-width="2.2"/>
+    <!-- Center-rear horizontal LED strip -->
+    <polygon points="834,186 1086,186 1102,175 818,175" fill="url(#ledLight)" stroke="#c6d1dc" stroke-width="1.3"/>
+  </g>
+
+  <!-- Back Wall (surrounding the large window band) -->
+  <path d="M400,210 L1520,210 L1520,635 L400,635 Z M434,244 L434,496 L1466,496 L1466,244 Z" fill="url(#backWallGrad)" fill-rule="evenodd"/>
+  <!-- Subtle baseboard & wall conduit trim on back wall -->
+  <rect x="400" y="623" width="1120" height="12" fill="#d4dde4"/>
+  <line x1="400" y1="623" x2="1520" y2="623" stroke="#bcc7d1" stroke-width="1"/>
+  <rect x="400" y="544" width="1120" height="7" fill="#e4ebf1"/>
+  <line x1="400" y1="544" x2="1520" y2="544" stroke="#cfd8e0" stroke-width="0.9"/>
+
+  <!-- Large Aluminium-Framed Back Wall Windows & Horizontal Blinds -->
+  <g id="back-windows">
+    <!-- Subtle sunlight reflections on window panes -->
+    <polygon points="445,494 525,248 565,248 485,494" fill="#ffffff" opacity="0.18"/>
+    <polygon points="1285,494 1365,248 1405,248 1325,494" fill="#ffffff" opacity="0.18"/>
+    <!-- Horizontal venetian blinds across upper window band -->
+    <g id="window-blinds" opacity="0.88">
+      <!-- Bay 1 & 2 left blinds -->
+      <rect x="438" y="248" width="164" height="74" fill="#f2f6f9" opacity="0.72"/>
+      <rect x="610" y="248" width="164" height="62" fill="#f2f6f9" opacity="0.72"/>
+      <!-- Bay 5 & 6 right blinds -->
+      <rect x="1126" y="248" width="164" height="62" fill="#f2f6f9" opacity="0.72"/>
+      <rect x="1298" y="248" width="164" height="74" fill="#f2f6f9" opacity="0.72"/>
+      <!-- Crisp horizontal blind slats -->
+      <g stroke="#c6d1db" stroke-width="1.1">
+        <path d="M438,256 H602 M438,264 H602 M438,272 H602 M438,280 H602 M438,288 H602 M438,296 H602 M438,304 H602 M438,312 H602 M438,320 H602"/>
+        <path d="M610,256 H774 M610,264 H774 M610,272 H774 M610,280 H774 M610,288 H774 M610,296 H774 M610,304 H774"/>
+        <path d="M1126,256 H1290 M1126,264 H1290 M1126,272 H1290 M1126,280 H1290 M1126,288 H1290 M1126,296 H1290 M1126,304 H1290"/>
+        <path d="M1298,256 H1462 M1298,264 H1462 M1298,272 H1462 M1298,280 H1462 M1298,288 H1462 M1298,296 H1462 M1298,304 H1462 M1298,312 H1462 M1298,320 H1462"/>
+      </g>
+      <!-- Blind bottom bars & delicate vertical cords -->
+      <rect x="438" y="321" width="164" height="3.5" fill="#d3dce4"/>
+      <rect x="610" y="309" width="164" height="3.5" fill="#d3dce4"/>
+      <rect x="1126" y="309" width="164" height="3.5" fill="#d3dce4"/>
+      <rect x="1298" y="321" width="164" height="3.5" fill="#d3dce4"/>
+      <g stroke="#b8c3ce" stroke-width="0.9">
+        <line x1="472" y1="248" x2="472" y2="322"/><line x1="568" y1="248" x2="568" y2="322"/>
+        <line x1="644" y1="248" x2="644" y2="310"/><line x1="740" y1="248" x2="740" y2="310"/>
+        <line x1="1160" y1="248" x2="1160" y2="310"/><line x1="1256" y1="248" x2="1256" y2="310"/>
+        <line x1="1332" y1="248" x2="1332" y2="322"/><line x1="1428" y1="248" x2="1428" y2="322"/>
+      </g>
+    </g>
+    <!-- Aluminium outer frame, transom bar & 6-bay vertical mullions -->
+    <rect x="430" y="240" width="1040" height="8" fill="url(#aluHoriz)"/>
+    <rect x="430" y="286" width="1040" height="5.5" fill="url(#aluHoriz)"/>
+    <rect x="430" y="240" width="9" height="260" fill="url(#aluFrame)"/>
+    <rect x="602" y="240" width="8.5" height="260" fill="url(#aluFrame)"/>
+    <rect x="774" y="240" width="8.5" height="260" fill="url(#aluFrame)"/>
+    <rect x="946" y="240" width="8.5" height="260" fill="url(#aluFrame)"/>
+    <rect x="1118" y="240" width="8.5" height="260" fill="url(#aluFrame)"/>
+    <rect x="1290" y="240" width="8.5" height="260" fill="url(#aluFrame)"/>
+    <rect x="1461" y="240" width="9" height="260" fill="url(#aluFrame)"/>
+    <!-- Crisp sunlit aluminium window sill -->
+    <polygon points="424,496 1476,496 1482,506 418,506" fill="#eef3f7" stroke="#c3cdd7" stroke-width="0.9"/>
+    <rect x="418" y="506" width="1064" height="5" fill="#cfd8e0"/>
+    <!-- Subtle wall shadow under sill -->
+    <rect x="420" y="511" width="1060" height="8" fill="#8999a8" opacity="0.1"/>
+  </g>
+
+  <!-- White Pull-Down Projector Screen (centered upper back wall — calm low-noise backdrop) -->
+  <g id="projector-screen">
+    <rect x="782" y="224" width="356" height="218" fill="#5e7082" opacity="0.11" filter="url(#softShadow)"/>
+    <rect x="774" y="214" width="372" height="11" rx="2" fill="#e9eff4" stroke="#bdc8d3" stroke-width="1"/>
+    <rect x="774" y="222" width="372" height="3" fill="#c7d1db"/>
+    <rect x="786" y="225" width="348" height="206" fill="url(#projScreenGrad)" stroke="#d2dce4" stroke-width="1"/>
+    <!-- Bottom weighted bar & pull ring -->
+    <rect x="782" y="431" width="356" height="6" rx="1.5" fill="#cdd7e0" stroke="#aeb9c4" stroke-width="0.8"/>
+    <path d="M960,437 L960,444" stroke="#9aa6b2" stroke-width="1.6"/>
+    <circle cx="960" cy="447" r="3.2" fill="none" stroke="#9aa6b2" stroke-width="1.5"/>
+  </g>
+
+  <!-- Ceiling-Mounted Projector (Room A) -->
+  <g id="ceiling-projector">
+    <ellipse cx="960" cy="44" rx="22" ry="6" fill="#cfd8e0" stroke="#aebac6" stroke-width="1"/>
+    <rect x="955" y="44" width="10" height="54" fill="url(#steelLeg)"/>
+    <rect x="938" y="94" width="44" height="6" rx="2" fill="#c5cfd9"/>
+    <!-- Sleek white projector body -->
+    <rect x="904" y="99" width="112" height="25" rx="6" fill="#f4f7fa" stroke="#c0cbd6" stroke-width="1.2"/>
+    <path d="M906,115 H1014" stroke="#dbe3ea" stroke-width="1"/>
+    <rect x="914" y="106" width="24" height="8" rx="2" fill="#dfe7ee"/>
+    <!-- Recessed glass lens -->
+    <ellipse cx="976" cy="111" rx="11" ry="7.5" fill="#414b56" stroke="#b9c4cf" stroke-width="1.6"/>
+    <ellipse cx="976" cy="111" rx="7" ry="4.8" fill="#29323c"/>
+    <ellipse cx="973" cy="109.5" rx="2.5" ry="1.5" fill="#b7d8f2" opacity="0.7"/>
+    <circle cx="998" cy="111" r="2" fill="#6cc48c"/>
+  </g>
+
+  <!-- Left Wall & Right Wall -->
+  <polygon points="0,85 400,210 400,635 0,814" fill="url(#leftWallGrad)"/>
+  <polygon points="1520,210 1920,85 1920,814 1520,635" fill="url(#rightWallGrad)"/>
+  <!-- Corner creases & baseboards -->
+  <line x1="400" y1="210" x2="400" y2="635" stroke="#ced7e0" stroke-width="1.2"/>
+  <line x1="1520" y1="210" x2="1520" y2="635" stroke="#ced7e0" stroke-width="1.2"/>
+  <polygon points="0,796 400,623 400,635 0,814" fill="#cfd8e0"/>
+  <polygon points="1520,623 1920,796 1920,814 1520,635" fill="#cfd8e0"/>
+
+  <!-- Left Structural Column & Red Fire Extinguisher (Room A landmark) -->
+  <g id="column-and-extinguisher">
+    <!-- Column cast shadow on left wall -->
+    <polygon points="366,198 386,204 386,642 366,650" fill="#7c8d9e" opacity="0.14"/>
+    <!-- White structural column -->
+    <polygon points="326,186 368,199 368,650 326,668" fill="url(#columnFront)" stroke="#d0dae3" stroke-width="1"/>
+    <polygon points="315,189 326,186 326,668 315,672" fill="#dde5ec"/>
+    <polygon points="326,654 368,637 368,650 326,668" fill="#c7d1db"/>
+    <!-- Glossy Red Fire Extinguisher mounted beside column -->
+    <g id="fire-extinguisher">
+      <!-- Soft wall shadow -->
+      <rect x="291" y="486" width="28" height="114" rx="10" fill="#5e6d7c" opacity="0.16" filter="url(#softShadow)"/>
+      <!-- Wall mounting bracket -->
+      <rect x="289" y="514" width="28" height="5" rx="1" fill="#6f7a85"/>
+      <rect x="289" y="564" width="28" height="5" rx="1" fill="#6f7a85"/>
+      <!-- Cylinder body -->
+      <path d="M286,510 C286,496 314,496 314,510 L314,592 C314,599 286,599 286,592 Z" fill="url(#extRed)"/>
+      <!-- Abstract clean label band (NO text) -->
+      <rect x="289" y="528" width="22" height="30" rx="2" fill="#f7f9fb" opacity="0.86"/>
+      <rect x="292" y="533" width="16" height="5" rx="1" fill="#d4453d" opacity="0.75"/>
+      <rect x="292" y="542" width="13" height="2.5" rx="1" fill="#8b96a1" opacity="0.7"/>
+      <rect x="292" y="547" width="16" height="2.5" rx="1" fill="#8b96a1" opacity="0.55"/>
+      <rect x="292" y="552" width="11" height="2.5" rx="1" fill="#8b96a1" opacity="0.55"/>
+      <!-- Valve neck, gauge & handle -->
+      <rect x="296" y="489" width="8" height="11" rx="1.5" fill="#9ea8b2"/>
+      <path d="M294,491 L312,482 L314,485 L298,494 Z" fill="#2e343b"/>
+      <path d="M298,494 L315,492 L315,495 L298,497 Z" fill="#464e57"/>
+      <circle cx="300" cy="494" r="3.4" fill="#edf2f6" stroke="#6c7680" stroke-width="1"/>
+      <line x1="300" y1="494" x2="302" y2="492" stroke="#2d995b" stroke-width="1.1"/>
+      <!-- Black rubber hose & nozzle -->
+      <path d="M295,493 C280,498 279,544 282,576" fill="none" stroke="#2c3239" stroke-width="4.2" stroke-linecap="round"/>
+      <polygon points="278,574 286,574 288,588 276,588" fill="#262b31"/>
+      <!-- Gloss highlight along red tank -->
+      <rect x="294" y="505" width="3.5" height="84" rx="1.5" fill="#ffffff" opacity="0.32"/>
+    </g>
+  </g>
+
+  <!-- Right Wall Grey Double Door (Room B landmark) -->
+  <g id="grey-double-door">
+    <!-- Outer recessed frame -->
+    <polygon points="1542,352 1662,345 1662,698 1542,645" fill="#9ea8b2" stroke="#87929d" stroke-width="1.2"/>
+    <!-- Left door leaf -->
+    <polygon points="1547,357 1599,354 1599,668 1547,645" fill="url(#doorGrey)" stroke="#8c97a2" stroke-width="1"/>
+    <!-- Right door leaf -->
+    <polygon points="1601,354 1656,351 1656,693 1601,669" fill="url(#doorGrey)" stroke="#8c97a2" stroke-width="1"/>
+    <!-- Vertical frosted glass vision panels -->
+    <polygon points="1576,396 1591,395 1591,516 1576,512" fill="url(#doorGlass)" stroke="#8d98a3" stroke-width="1.2"/>
+    <polygon points="1610,394 1626,393 1626,523 1610,519" fill="url(#doorGlass)" stroke="#8d98a3" stroke-width="1.2"/>
+    <!-- Subtle diagonal gloss on door glass -->
+    <polygon points="1577,424 1590,404 1590,418 1577,438" fill="#ffffff" opacity="0.45"/>
+    <polygon points="1611,428 1625,406 1625,421 1611,443" fill="#ffffff" opacity="0.45"/>
+    <!-- Brushed steel vertical pull handles & kick plates -->
+    <rect x="1588" y="532" width="4" height="32" rx="1.5" fill="url(#steelLeg)"/>
+    <rect x="1607" y="536" width="4.5" height="34" rx="1.5" fill="url(#steelLeg)"/>
+    <polygon points="1548,608 1598,630 1598,666 1548,644" fill="#a2acb6" opacity="0.55"/>
+    <polygon points="1602,631 1655,654 1655,691 1602,667" fill="#a2acb6" opacity="0.55"/>
+    <!-- Center seam shadow -->
+    <line x1="1600" y1="354" x2="1600" y2="669" stroke="#6c7782" stroke-width="1.4"/>
+  </g>
+
+  <!-- Light Speckled Granite Floor -->
+  <polygon points="0,814 400,635 1520,635 1920,814 1920,1080 0,1080" fill="url(#floorGrad)"/>
+  <polygon points="0,814 400,635 1520,635 1920,814 1920,1080 0,1080" fill="url(#granitePattern)"/>
+  <!-- Perspective granite tile seams -->
+  <g stroke="#bcc6d0" stroke-width="1" opacity="0.55">
+    <!-- Radial seams toward VP (960,385) -->
+    <line x1="512" y1="635" x2="162" y2="1080"/>
+    <line x1="624" y1="635" x2="362" y2="1080"/>
+    <line x1="736" y1="635" x2="561" y2="1080"/>
+    <line x1="848" y1="635" x2="761" y2="1080"/>
+    <line x1="960" y1="635" x2="960" y2="1080"/>
+    <line x1="1072" y1="635" x2="1159" y2="1080"/>
+    <line x1="1184" y1="635" x2="1359" y2="1080"/>
+    <line x1="1296" y1="635" x2="1558" y2="1080"/>
+    <line x1="1408" y1="635" x2="1758" y2="1080"/>
+    <!-- Horizontal foreshortened tile seams -->
+    <line x1="335" y1="664" x2="1585" y2="664"/>
+    <line x1="255" y1="700" x2="1665" y2="700"/>
+    <line x1="154" y1="745" x2="1766" y2="745"/>
+    <line x1="22" y1="804" x2="1898" y2="804"/>
+    <line x1="0" y1="882" x2="1920" y2="882"/>
+    <line x1="0" y1="984" x2="1920" y2="984"/>
+  </g>
+  <!-- Soft daylight window reflection pools on polished granite floor -->
+  <g fill="url(#floorDaylight)">
+    <polygon points="465,638 615,638 490,990 250,990" opacity="0.55"/>
+    <polygon points="650,638 820,638 760,1040 535,1040" opacity="0.45"/>
+    <polygon points="850,638 1070,638 1125,1070 795,1070" opacity="0.68"/>
+    <polygon points="1100,638 1270,638 1385,1040 1160,1040" opacity="0.45"/>
+    <polygon points="1305,638 1455,638 1670,990 1430,990" opacity="0.55"/>
+  </g>
+
+  <!-- ==================== LAYER 3: GREY OPEN WALL SHELVES WITH MODELS & BOXES ==================== -->
+  <!-- LEFT WALL OPEN GREY SHELVES (4 tiers, 2 bays) -->
+  <g id="left-wall-shelves">
+    <!-- Soft floor shadow under shelving unit -->
+    <polygon points="12,808 106,818 308,718 235,709" fill="#5e6e7e" opacity="0.16" filter="url(#softShadow)"/>
+    <!-- Back vertical steel uprights (against left wall) -->
+    <rect x="10" y="392" width="7" height="416" fill="#8b96a1"/>
+    <rect x="125" y="391" width="6" height="365" fill="#949fa9"/>
+    <rect x="232" y="390" width="5.5" height="319" fill="#9ea8b2"/>
+
+    <!-- Tier 4 (Bottom shelf) -->
+    <polygon points="12,761 86,761 290,672 235,672" fill="url(#shelfBoard)" stroke="#9aa5b0" stroke-width="0.9"/>
+    <polygon points="86,761 290,672 290,679 86,770" fill="#8b96a1"/>
+    <!-- Bottom shelf items: clear boxes with coloured lids -->
+    <use href="#box-teal" transform="translate(88,754) scale(1.22)"/>
+    <use href="#box-amber" transform="translate(166,720) scale(1.06)"/>
+    <use href="#box-blue" transform="translate(232,692) scale(0.92)"/>
+
+    <!-- Tier 3 (Second from bottom) -->
+    <polygon points="12,648 86,648 290,586 235,586" fill="url(#shelfBoard)" stroke="#9aa5b0" stroke-width="0.9"/>
+    <polygon points="86,648 290,586 290,593 86,657" fill="#8b96a1"/>
+    <!-- Tier 3 items: anatomical torso, heart, clear boxes -->
+    <use href="#model-torso" transform="translate(64,638) scale(1.24)"/>
+    <use href="#box-green" transform="translate(128,622) scale(1.04)"/>
+    <use href="#model-heart" transform="translate(194,602) scale(1.08)"/>
+    <use href="#box-coral" transform="translate(245,590) scale(0.84)"/>
+
+    <!-- Tier 2 (Eye-level hero shelf) -->
+    <polygon points="12,535 86,535 290,500 235,500" fill="url(#shelfBoard)" stroke="#9aa5b0" stroke-width="0.9"/>
+    <polygon points="86,535 290,500 290,507 86,544" fill="#8b96a1"/>
+    <!-- Tier 2 items: anatomical brain, torso, organ, clear box -->
+    <use href="#model-brain" transform="translate(56,527) scale(1.25)"/>
+    <use href="#model-torso" transform="translate(120,516) scale(1.12)"/>
+    <use href="#box-blue" transform="translate(184,507) scale(0.94)"/>
+    <use href="#model-organ" transform="translate(244,499) scale(0.96)"/>
+
+    <!-- Tier 1 (Top shelf) -->
+    <polygon points="12,422 86,422 290,413 235,413" fill="url(#shelfBoard)" stroke="#9aa5b0" stroke-width="0.9"/>
+    <polygon points="86,422 290,413 290,420 86,431" fill="#8b96a1"/>
+    <!-- Top shelf items -->
+    <use href="#box-amber" transform="translate(68,417) scale(1.12)"/>
+    <use href="#model-heart" transform="translate(142,414) scale(1.1)"/>
+    <use href="#box-teal" transform="translate(204,412) scale(0.92)"/>
+    <use href="#model-brain" transform="translate(254,410) scale(0.86)"/>
+
+    <!-- Front vertical steel uprights (in front of shelf lips) -->
+    <rect x="82" y="392" width="9" height="422" fill="url(#shelfPost)"/>
+    <rect x="188" y="391" width="7.5" height="370" fill="url(#shelfPost)"/>
+    <rect x="286" y="390" width="6.5" height="325" fill="url(#shelfPost)"/>
+  </g>
+
+  <!-- RIGHT WALL OPEN GREY SHELVES (4 tiers, 2 bays) -->
+  <g id="right-wall-shelves">
+    <polygon points="1908,808 1814,818 1612,718 1685,709" fill="#5e6e7e" opacity="0.16" filter="url(#softShadow)"/>
+    <!-- Back vertical steel uprights -->
+    <rect x="1903" y="392" width="7" height="416" fill="#8b96a1"/>
+    <rect x="1789" y="391" width="6" height="365" fill="#949fa9"/>
+    <rect x="1682" y="390" width="5.5" height="319" fill="#9ea8b2"/>
+
+    <!-- Tier 4 (Bottom shelf) -->
+    <polygon points="1908,761 1834,761 1630,672 1685,672" fill="url(#shelfBoard)" stroke="#9aa5b0" stroke-width="0.9"/>
+    <polygon points="1834,761 1630,672 1630,679 1834,770" fill="#8b96a1"/>
+    <use href="#box-coral" transform="translate(1828,754) scale(1.22)"/>
+    <use href="#box-blue" transform="translate(1752,720) scale(1.06)"/>
+    <use href="#box-green" transform="translate(1686,692) scale(0.92)"/>
+
+    <!-- Tier 3 -->
+    <polygon points="1908,648 1834,648 1630,586 1685,586" fill="url(#shelfBoard)" stroke="#9aa5b0" stroke-width="0.9"/>
+    <polygon points="1834,648 1630,586 1630,593 1834,657" fill="#8b96a1"/>
+    <use href="#box-teal" transform="translate(1842,638) scale(1.14)"/>
+    <use href="#model-torso" transform="translate(1766,618) scale(1.1)"/>
+    <use href="#box-amber" transform="translate(1706,600) scale(0.92)"/>
+    <use href="#model-brain" transform="translate(1656,588) scale(0.88)"/>
+
+    <!-- Tier 2 -->
+    <polygon points="1908,535 1834,535 1630,500 1685,500" fill="url(#shelfBoard)" stroke="#9aa5b0" stroke-width="0.9"/>
+    <polygon points="1834,535 1630,500 1630,507 1834,544" fill="#8b96a1"/>
+    <use href="#model-torso" transform="translate(1856,528) scale(1.22)"/>
+    <use href="#model-heart" transform="translate(1792,518) scale(1.14)"/>
+    <use href="#box-coral" transform="translate(1726,507) scale(0.94)"/>
+    <use href="#model-heart" transform="translate(1666,499) scale(0.94)"/>
+
+    <!-- Tier 1 (Top shelf) -->
+    <polygon points="1908,422 1834,422 1630,413 1685,413" fill="url(#shelfBoard)" stroke="#9aa5b0" stroke-width="0.9"/>
+    <polygon points="1834,422 1630,413 1630,420 1834,431" fill="#8b96a1"/>
+    <use href="#box-blue" transform="translate(1850,417) scale(1.12)"/>
+    <use href="#model-organ" transform="translate(1774,414) scale(1.1)"/>
+    <use href="#box-green" transform="translate(1714,412) scale(0.92)"/>
+    <use href="#model-torso" transform="translate(1664,410) scale(0.82)"/>
+
+    <!-- Front vertical steel uprights -->
+    <rect x="1829" y="392" width="9" height="422" fill="url(#shelfPost)"/>
+    <rect x="1724" y="391" width="7.5" height="370" fill="url(#shelfPost)"/>
+    <rect x="1627" y="390" width="6.5" height="325" fill="url(#shelfPost)"/>
+  </g>
+
+  <!-- ==================== LAYER 4: STANDING COLOURED MUSCLE FIGURE (ECORCHE) ==================== -->
+  <!-- Placed right beside the grey double door, visible left of the 300px right panel -->
+  <g id="standing-muscle-figure">
+    <!-- Floor shadow & white laboratory plinth -->
+    <ellipse cx="1512" cy="660" rx="40" ry="10" fill="#596979" opacity="0.22" filter="url(#softShadow)"/>
+    <path d="M1479,651 L1479,658 A33,8.5 0 0,0 1545,658 L1545,651 Z" fill="#cfd8e0"/>
+    <ellipse cx="1512" cy="651" rx="33" ry="8.5" fill="#f7fafc" stroke="#bcc6d0" stroke-width="1"/>
+    <!-- Support rod behind calf -->
+    <line x1="1512" y1="649" x2="1512" y2="554" stroke="#b0bbc6" stroke-width="3"/>
+    <!-- Legs (terracotta musculature + pale white fascia/tendons — NO skeleton/bones) -->
+    <!-- Left leg -->
+    <path d="M1500,535 C1494,556 1495,576 1499,592 C1497,610 1497,628 1499,645 L1507,645 C1509,628 1510,610 1508,592 C1510,576 1511,556 1509,535 Z" fill="url(#muscleRed)" stroke="#8b3c37" stroke-width="0.7"/>
+    <!-- Right leg -->
+    <path d="M1515,535 C1513,556 1514,576 1516,592 C1514,610 1515,628 1517,645 L1525,645 C1527,628 1527,610 1525,592 C1529,576 1530,556 1524,535 Z" fill="url(#muscleRed)" stroke="#8b3c37" stroke-width="0.7"/>
+    <!-- Pale tendons & fascia on knees, iliotibial bands, feet -->
+    <ellipse cx="1503" cy="591" rx="4.5" ry="6" fill="#eee8df"/>
+    <ellipse cx="1521" cy="591" rx="4.5" ry="6" fill="#eee8df"/>
+    <path d="M1496,554 L1499,586 M1528,554 L1525,586" stroke="#ede7dd" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M1503,596 L1503,607 M1521,596 L1521,607" stroke="#ede7dd" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="1501" cy="647" rx="7.5" ry="3.2" fill="#e6ddd2" stroke="#b9a99c" stroke-width="0.6"/>
+    <ellipse cx="1523" cy="647" rx="7.5" ry="3.2" fill="#e6ddd2" stroke="#b9a99c" stroke-width="0.6"/>
+    <!-- Arms in anatomical stance -->
+    <path d="M1492,462 C1485,480 1482,502 1479,522 L1476,544 L1484,545 L1488,522 C1492,504 1495,484 1498,468 Z" fill="url(#muscleRed)" stroke="#8b3c37" stroke-width="0.6"/>
+    <path d="M1532,462 C1539,480 1542,502 1545,522 L1548,544 L1540,545 L1536,522 C1532,504 1529,484 1526,468 Z" fill="url(#muscleRed)" stroke="#8b3c37" stroke-width="0.6"/>
+    <!-- Pale elbow/wrist tendons & hands -->
+    <ellipse cx="1484" cy="506" rx="2.6" ry="4" fill="#eee8df"/>
+    <ellipse cx="1540" cy="506" rx="2.6" ry="4" fill="#eee8df"/>
+    <ellipse cx="1479" cy="548" rx="4.2" ry="6.2" fill="#e5d7cc"/>
+    <ellipse cx="1545" cy="548" rx="4.2" ry="6.2" fill="#e5d7cc"/>
+    <!-- Torso & shoulder musculature -->
+    <path d="M1491,460 C1496,454 1504,452 1512,452 C1520,452 1528,454 1533,460 L1528,494 L1525,536 L1512,542 L1499,536 L1496,494 Z" fill="url(#muscleRed)" stroke="#8b3c37" stroke-width="0.7"/>
+    <!-- Deltoid caps -->
+    <ellipse cx="1493" cy="466" rx="6.5" ry="9" fill="#cf6c65"/>
+    <ellipse cx="1531" cy="466" rx="6.5" ry="9" fill="#cf6c65"/>
+    <!-- Pectoralis & abdominal fascia / linea alba -->
+    <path d="M1512,462 L1512,535" stroke="#efe9e0" stroke-width="2.4"/>
+    <path d="M1500,480 Q1512,484 1524,480 M1504,496 H1520 M1504,508 H1520 M1505,520 H1519" stroke="#efe9e0" stroke-width="1.3" opacity="0.88"/>
+    <path d="M1499,528 Q1512,540 1525,528" fill="none" stroke="#efe9e0" stroke-width="2.2"/>
+    <!-- Subtle vascular blue/red teaching lines -->
+    <path d="M1497,468 L1489,498 M1527,468 L1535,498 M1506,544 L1503,582" stroke="#5b88b3" stroke-width="1" opacity="0.75"/>
+    <!-- Neck & sculpted muscular head -->
+    <rect x="1506" y="440" width="12" height="14" rx="3" fill="#c96861"/>
+    <path d="M1507,442 L1512,453 L1517,442" fill="none" stroke="#eee8df" stroke-width="1.2"/>
+    <ellipse cx="1512" cy="427" rx="11.5" ry="15" fill="#d98981" stroke="#9e534d" stroke-width="0.7"/>
+    <path d="M1503,423 Q1512,419 1521,423" fill="none" stroke="#efe8df" stroke-width="2" opacity="0.75"/>
+    <ellipse cx="1508" cy="427" rx="2.2" ry="1.4" fill="#b7665f"/>
+    <ellipse cx="1516" cy="427" rx="2.2" ry="1.4" fill="#b7665f"/>
+  </g>
+
+  <!-- ==================== LAYER 5: ROOM A REAR WHITE TEACHING BENCHES, CHAIRS & HIGH STOOLS ==================== -->
+  <!-- Rear Row 1 (far back left & right) -->
+  <g id="white-benches-rear">
+    <!-- Left Far White Bench -->
+    <polygon points="462,676 778,676 786,656 476,656" fill="#5e6e7e" opacity="0.12"/>
+    <!-- Chairs tucked behind far bench -->
+    <use href="#black-chair" transform="translate(542,660) scale(0.56)"/>
+    <use href="#black-chair" transform="translate(682,660) scale(0.56)"/>
+    <!-- Legs -->
+    <g fill="#aeb9c4">
+      <rect x="468" y="556" width="5" height="118"/><rect x="766" y="556" width="5" height="118"/>
+      <rect x="486" y="544" width="4.5" height="112"/><rect x="774" y="544" width="4.5" height="112"/>
+    </g>
+    <!-- White bench top & apron -->
+    <polygon points="478,537 782,537 774,551 456,551" fill="url(#benchTop)" stroke="#c7d1db" stroke-width="0.9"/>
+    <rect x="456" y="551" width="318" height="11" fill="url(#benchFront)"/>
+    <!-- Models on far-left bench -->
+    <use href="#model-torso" transform="translate(536,542) scale(0.62)"/>
+    <use href="#model-brain" transform="translate(642,543) scale(0.62)"/>
+    <use href="#model-heart" transform="translate(724,543) scale(0.62)"/>
+
+    <!-- Right Far White Bench -->
+    <polygon points="1142,676 1446,676 1434,656 1134,656" fill="#5e6e7e" opacity="0.12"/>
+    <use href="#black-chair" transform="translate(1224,660) scale(0.56)"/>
+    <use href="#black-chair" transform="translate(1358,660) scale(0.56)"/>
+    <g fill="#aeb9c4">
+      <rect x="1148" y="556" width="5" height="118"/><rect x="1434" y="556" width="5" height="118"/>
+      <rect x="1140" y="544" width="4.5" height="112"/><rect x="1422" y="544" width="4.5" height="112"/>
+    </g>
+    <polygon points="1138,537 1432,537 1450,551 1146,551" fill="url(#benchTop)" stroke="#c7d1db" stroke-width="0.9"/>
+    <rect x="1146" y="551" width="304" height="11" fill="url(#benchFront)"/>
+    <use href="#model-heart" transform="translate(1204,543) scale(0.62)"/>
+    <use href="#model-torso" transform="translate(1296,542) scale(0.62)"/>
+    <use href="#model-organ" transform="translate(1386,543) scale(0.62)"/>
+  </g>
+
+  <!-- Rear Row 2 (mid-rear left & right white teaching benches with black chairs & black high stools) -->
+  <g id="white-benches-midrear">
+    <!-- Left Mid-Rear White Bench -->
+    <polygon points="392,750 748,750 762,714 428,714" fill="#58697a" opacity="0.14"/>
+    <!-- Black high stools & black chairs behind/along bench -->
+    <use href="#black-high-stool" transform="translate(468,722) scale(0.72)"/>
+    <use href="#black-chair" transform="translate(612,724) scale(0.68)"/>
+    <!-- Legs & lower rail -->
+    <g fill="#a4b0bc">
+      <rect x="404" y="600" width="6.5" height="148"/><rect x="734" y="600" width="6.5" height="148"/>
+      <rect x="434" y="578" width="5.5" height="136"/><rect x="750" y="578" width="5.5" height="136"/>
+    </g>
+    <line x1="436" y1="688" x2="752" y2="688" stroke="#b6c1cc" stroke-width="3.5"/>
+    <!-- White laminate top & front apron -->
+    <polygon points="424,568 762,568 748,592 388,592" fill="url(#benchTop)" stroke="#c2cdd8" stroke-width="1"/>
+    <rect x="388" y="592" width="360" height="13" fill="url(#benchFront)"/>
+    <polygon points="748,592 762,568 762,580 748,605" fill="#b7c3ce"/>
+    <!-- Models sitting on white bench top -->
+    <use href="#model-torso" transform="translate(476,580) scale(0.78)"/>
+    <use href="#model-heart" transform="translate(566,582) scale(0.76)"/>
+    <use href="#model-brain" transform="translate(668,582) scale(0.78)"/>
+    <!-- Black chair & black high stool in front/aisle of left bench -->
+    <use href="#black-high-stool" transform="translate(768,758) scale(0.78)"/>
+    <use href="#black-chair" transform="translate(558,766) scale(0.76)"/>
+
+    <!-- Right Mid-Rear White Bench -->
+    <polygon points="1172,750 1516,750 1484,714 1158,714" fill="#58697a" opacity="0.14"/>
+    <use href="#black-chair" transform="translate(1312,724) scale(0.68)"/>
+    <use href="#black-high-stool" transform="translate(1438,722) scale(0.72)"/>
+    <g fill="#a4b0bc">
+      <rect x="1180" y="600" width="6.5" height="148"/><rect x="1498" y="600" width="6.5" height="148"/>
+      <rect x="1164" y="578" width="5.5" height="136"/><rect x="1474" y="578" width="5.5" height="136"/>
+    </g>
+    <line x1="1166" y1="688" x2="1476" y2="688" stroke="#b6c1cc" stroke-width="3.5"/>
+    <polygon points="1158,568 1484,568 1516,592 1172,592" fill="url(#benchTop)" stroke="#c2cdd8" stroke-width="1"/>
+    <rect x="1172" y="592" width="344" height="13" fill="url(#benchFront)"/>
+    <polygon points="1172,592 1158,568 1158,580 1172,605" fill="#b7c3ce"/>
+    <use href="#model-brain" transform="translate(1248,582) scale(0.78)"/>
+    <use href="#model-torso" transform="translate(1346,580) scale(0.78)"/>
+    <use href="#model-heart" transform="translate(1432,582) scale(0.76)"/>
+    <use href="#black-high-stool" transform="translate(1152,758) scale(0.78)"/>
+    <use href="#black-chair" transform="translate(1364,766) scale(0.76)"/>
+  </g>
+
+  <!-- ==================== LAYER 6: ROOM B STAINLESS-STEEL DISSECTION TABLES & ROUND STOOLS ==================== -->
+  <!-- Mid-Foreground Pair of Stainless-Steel Dissection Tables -->
+  <g id="mid-dissection-tables">
+    <!-- MID-LEFT DISSECTION TABLE -->
+    <g id="mid-left-table">
+      <!-- Floor cast shadow -->
+      <polygon points="348,906 704,906 748,816 452,816" fill="#526475" opacity="0.16" filter="url(#floorShadow)"/>
+      <!-- Back legs & drain bucket underneath -->
+      <rect x="462" y="644" width="9.5" height="172" fill="url(#steelLeg)"/>
+      <rect x="732" y="644" width="9.5" height="172" fill="url(#steelLeg)"/>
+      <ellipse cx="466.8" cy="816" rx="6.5" ry="2.6" fill="#3a424b"/>
+      <ellipse cx="736.8" cy="816" rx="6.5" ry="2.6" fill="#3a424b"/>
+      <!-- Lower horizontal stretchers -->
+      <line x1="466" y1="774" x2="736" y2="774" stroke="#a6b3bf" stroke-width="6"/>
+      <line x1="368" y1="858" x2="466" y2="774" stroke="#9aa7b4" stroke-width="6.5"/>
+      <line x1="686" y1="858" x2="736" y2="774" stroke="#9aa7b4" stroke-width="6.5"/>
+      <!-- Central drain trap pipe & stainless catch bucket -->
+      <rect x="556" y="688" width="12" height="58" fill="url(#steelLeg)"/>
+      <polygon points="536,746 588,746 582,796 542,796" fill="url(#steelApron)" stroke="#8b99a6" stroke-width="0.9"/>
+      <ellipse cx="562" cy="746" rx="26" ry="5.5" fill="#98a5b2"/>
+      <!-- Front legs -->
+      <rect x="362" y="694" width="12" height="212" fill="url(#steelLeg)"/>
+      <rect x="680" y="694" width="12" height="212" fill="url(#steelLeg)"/>
+      <ellipse cx="368" cy="906" rx="8" ry="3.2" fill="#363e47"/>
+      <ellipse cx="686" cy="906" rx="8" ry="3.2" fill="#363e47"/>
+      <line x1="368" y1="858" x2="686" y2="858" stroke="#b6c2cd" stroke-width="7"/>
+      <!-- Outer stainless apron (front + right side receding to VP) -->
+      <rect x="343" y="676" width="364" height="21" fill="url(#steelApron)" stroke="#92a0ad" stroke-width="0.9"/>
+      <polygon points="707,676 750,626 750,644 707,697" fill="url(#steelSide)" stroke="#8997a5" stroke-width="0.9"/>
+      <!-- Raised rolled outer rim -->
+      <polygon points="449,626 750,626 707,676 343,676" fill="url(#steelRim)" stroke="#98a6b3" stroke-width="1.1"/>
+      <!-- Inner shallow dished basin (4 subtle drain facets converging to 562,650) -->
+      <polygon points="462,632 736,632 562,650" fill="#e6edf3"/>
+      <polygon points="736,632 695,669 562,650" fill="#ced9e3"/>
+      <polygon points="695,669 362,669 562,650" fill="#dbe3eb"/>
+      <polygon points="362,669 462,632 562,650" fill="#eef3f8"/>
+      <polygon points="462,632 736,632 695,669 362,669" fill="none" stroke="#9aa7b4" stroke-width="1"/>
+      <!-- Subtle folded steel drain creases -->
+      <g stroke="#a9b6c2" stroke-width="0.9" opacity="0.75">
+        <line x1="462" y1="632" x2="562" y2="650"/><line x1="736" y1="632" x2="562" y2="650"/>
+        <line x1="695" y1="669" x2="562" y2="650"/><line x1="362" y1="669" x2="562" y2="650"/>
+      </g>
+      <!-- Central circular perforated drain -->
+      <ellipse cx="562" cy="650" rx="10" ry="4.2" fill="#82909e" stroke="#647280" stroke-width="0.9"/>
+      <ellipse cx="562" cy="650.5" rx="6.5" ry="2.5" fill="#5e6b78"/>
+      <!-- Window daylight specular reflection across steel top -->
+      <polygon points="478,632 548,632 472,669 398,669" fill="url(#steelSpec)"/>
+    </g>
+
+    <!-- MID-RIGHT DISSECTION TABLE -->
+    <g id="mid-right-table">
+      <polygon points="1216,906 1572,906 1468,816 1172,816" fill="#526475" opacity="0.16" filter="url(#floorShadow)"/>
+      <rect x="1178" y="644" width="9.5" height="172" fill="url(#steelLeg)"/>
+      <rect x="1448" y="644" width="9.5" height="172" fill="url(#steelLeg)"/>
+      <ellipse cx="1182.8" cy="816" rx="6.5" ry="2.6" fill="#3a424b"/>
+      <ellipse cx="1452.8" cy="816" rx="6.5" ry="2.6" fill="#3a424b"/>
+      <line x1="1183" y1="774" x2="1453" y2="774" stroke="#a6b3bf" stroke-width="6"/>
+      <line x1="1234" y1="858" x2="1183" y2="774" stroke="#9aa7b4" stroke-width="6.5"/>
+      <line x1="1552" y1="858" x2="1453" y2="774" stroke="#9aa7b4" stroke-width="6.5"/>
+      <!-- Central drain trap pipe & catch bucket -->
+      <rect x="1352" y="688" width="12" height="58" fill="url(#steelLeg)"/>
+      <polygon points="1332,746 1384,746 1378,796 1338,796" fill="url(#steelApron)" stroke="#8b99a6" stroke-width="0.9"/>
+      <ellipse cx="1358" cy="746" rx="26" ry="5.5" fill="#98a5b2"/>
+      <!-- Front legs -->
+      <rect x="1228" y="694" width="12" height="212" fill="url(#steelLeg)"/>
+      <rect x="1546" y="694" width="12" height="212" fill="url(#steelLeg)"/>
+      <ellipse cx="1234" cy="906" rx="8" ry="3.2" fill="#363e47"/>
+      <ellipse cx="1552" cy="906" rx="8" ry="3.2" fill="#363e47"/>
+      <line x1="1234" y1="858" x2="1552" y2="858" stroke="#b6c2cd" stroke-width="7"/>
+      <!-- Outer stainless apron (front + left side receding to VP) -->
+      <rect x="1213" y="676" width="364" height="21" fill="url(#steelApron)" stroke="#92a0ad" stroke-width="0.9"/>
+      <polygon points="1213,676 1170,626 1170,644 1213,697" fill="url(#steelSide)" stroke="#8997a5" stroke-width="0.9"/>
+      <!-- Raised rolled outer rim -->
+      <polygon points="1170,626 1471,626 1577,676 1213,676" fill="url(#steelRim)" stroke="#98a6b3" stroke-width="1.1"/>
+      <!-- Inner shallow dished basin -->
+      <polygon points="1184,632 1458,632 1358,650" fill="#e6edf3"/>
+      <polygon points="1184,632 1225,669 1358,650" fill="#cfd9e3"/>
+      <polygon points="1225,669 1558,669 1358,650" fill="#dbe3eb"/>
+      <polygon points="1558,669 1458,632 1358,650" fill="#eff4f8"/>
+      <polygon points="1184,632 1458,632 1558,669 1225,669" fill="none" stroke="#9aa7b4" stroke-width="1"/>
+      <g stroke="#a9b6c2" stroke-width="0.9" opacity="0.75">
+        <line x1="1184" y1="632" x2="1358" y2="650"/><line x1="1458" y1="632" x2="1358" y2="650"/>
+        <line x1="1225" y1="669" x2="1358" y2="650"/><line x1="1558" y1="669" x2="1358" y2="650"/>
+      </g>
+      <ellipse cx="1358" cy="650" rx="10" ry="4.2" fill="#82909e" stroke="#647280" stroke-width="0.9"/>
+      <ellipse cx="1358" cy="650.5" rx="6.5" ry="2.5" fill="#5e6b78"/>
+      <polygon points="1365,632 1435,632 1508,669 1436,669" fill="url(#steelSpec)"/>
+    </g>
+
+    <!-- Round stainless-steel stools around mid tables -->
+    <use href="#steel-stool" transform="translate(278,862) scale(0.8)"/>
+    <use href="#steel-stool" transform="translate(744,860) scale(0.8)"/>
+    <use href="#steel-stool" transform="translate(1176,860) scale(0.8)"/>
+    <use href="#steel-stool" transform="translate(1642,862) scale(0.8)"/>
+  </g>
+
+  <!-- Close-Foreground Hero Stainless-Steel Dissection Tables (Left & Right) -->
+  <g id="hero-dissection-tables">
+    <!-- CLOSE-LEFT HERO STAINLESS DISSECTION TABLE -->
+    <g id="hero-left-table">
+      <!-- Broad soft contact shadow on speckled granite floor -->
+      <polygon points="20,1080 568,1080 656,1012 222,1012" fill="#4c5e70" opacity="0.2" filter="url(#floorShadow)"/>
+      <!-- Back tubular steel legs (touching floor cleanly at y=1016) -->
+      <rect x="232" y="766" width="14" height="250" fill="url(#steelLeg)"/>
+      <rect x="626" y="766" width="14" height="250" fill="url(#steelLeg)"/>
+      <ellipse cx="239" cy="1016" rx="10" ry="4" fill="#323942"/>
+      <ellipse cx="633" cy="1016" rx="10" ry="4" fill="#323942"/>
+      <!-- Lower steel stretcher frame -->
+      <line x1="239" y1="956" x2="633" y2="956" stroke="#a4b2be" stroke-width="9"/>
+      <line x1="239" y1="953" x2="633" y2="953" stroke="#e4ebf1" stroke-width="2" opacity="0.8"/>
+      <line x1="56" y1="1032" x2="239" y2="956" stroke="#98a6b3" stroke-width="10"/>
+      <line x1="534" y1="1032" x2="633" y2="956" stroke="#98a6b3" stroke-width="10"/>
+      <!-- Central underside drain funnel, pipe & stainless bucket -->
+      <polygon points="348,864 390,864 380,884 358,884" fill="url(#steelApron)"/>
+      <rect x="361" y="882" width="16" height="62" fill="url(#steelLeg)"/>
+      <polygon points="334,938 404,938 396,1008 342,1008" fill="url(#steelApron)" stroke="#8593a0" stroke-width="1.1"/>
+      <ellipse cx="369" cy="938" rx="35" ry="7.5" fill="#95a3b0" stroke="#7c8a97" stroke-width="1"/>
+      <ellipse cx="369" cy="1008" rx="27" ry="6" fill="#8b99a6"/>
+      <rect x="348" y="948" width="9" height="54" fill="#ffffff" opacity="0.22"/>
+      <!-- Front tubular steel legs (extending crisply to bottom edge) -->
+      <rect x="46" y="864" width="19" height="218" fill="url(#steelLeg)"/>
+      <rect x="524" y="864" width="19" height="218" fill="url(#steelLeg)"/>
+      <line x1="56" y1="1032" x2="534" y2="1032" stroke="#b6c3ce" stroke-width="11"/>
+      <line x1="56" y1="1028" x2="534" y2="1028" stroke="#eef3f7" stroke-width="2.5" opacity="0.85"/>
+      <!-- Outer stainless apron (front + right side receding to VP) -->
+      <rect x="10" y="833" width="560" height="34" fill="url(#steelApron)" stroke="#8b99a6" stroke-width="1.1"/>
+      <line x1="11" y1="836" x2="569" y2="836" stroke="#f5f8fb" stroke-width="2" opacity="0.78"/>
+      <line x1="11" y1="863" x2="569" y2="863" stroke="#768491" stroke-width="1.4"/>
+      <polygon points="570,833 653,738 653,766 570,867" fill="url(#steelSide)" stroke="#8593a0" stroke-width="1.1"/>
+      <!-- Raised rolled steel perimeter rim -->
+      <polygon points="211,738 653,738 570,833 10,833" fill="url(#steelRim)" stroke="#92a0ad" stroke-width="1.3"/>
+      <!-- Crisp bright top-edge rim highlight -->
+      <polyline points="12,832 212,739 652,739" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.82"/>
+      <!-- Inner recessed rim wall bevels (showing raised rim depth) -->
+      <polygon points="222,743 642,743 634,750 230,750" fill="#a7b4c0"/>
+      <polygon points="222,743 230,750 38,822 25,825" fill="#c7d2dc"/>
+      <polygon points="642,743 634,750 554,822 561,825" fill="#95a3b0"/>
+      <!-- Shallow dished stainless-steel top (4 planar drain facets converging to central drain 369,782) -->
+      <polygon points="230,750 634,750 369,782" fill="#e6edf3"/>
+      <polygon points="634,750 554,822 369,782" fill="#ced9e2"/>
+      <polygon points="554,822 38,822 369,782" fill="#dbe4ec"/>
+      <polygon points="38,822 230,750 369,782" fill="#eff4f8"/>
+      <polygon points="230,750 634,750 554,822 38,822" fill="url(#steelDishL)" opacity="0.38" stroke="#96a4b1" stroke-width="1.1"/>
+      <!-- Folded-steel diagonal drain creases -->
+      <g stroke="#9eacb8" stroke-width="1.1" opacity="0.78">
+        <line x1="230" y1="750" x2="369" y2="782"/><line x1="634" y1="750" x2="369" y2="782"/>
+        <line x1="554" y1="822" x2="369" y2="782"/><line x1="38" y1="822" x2="369" y2="782"/>
+      </g>
+      <!-- Specular daylight window reflections across brushed steel surface -->
+      <polygon points="256,750 356,750 226,822 104,822" fill="url(#steelSpec)"/>
+      <polygon points="452,750 518,750 422,822 368,822" fill="url(#steelSpec)" opacity="0.65"/>
+      <!-- Central perforated circular drain -->
+      <ellipse cx="369" cy="782" rx="18" ry="7.2" fill="#99a7b4" stroke="#6c7b88" stroke-width="1.2"/>
+      <ellipse cx="369" cy="782.8" rx="13" ry="5" fill="#63717e"/>
+      <g fill="#37424c">
+        <circle cx="369" cy="782.8" r="1.4"/>
+        <circle cx="363" cy="782.8" r="1.2"/><circle cx="375" cy="782.8" r="1.2"/>
+        <circle cx="366" cy="780.5" r="1.1"/><circle cx="372" cy="780.5" r="1.1"/>
+        <circle cx="366" cy="785" r="1.1"/><circle cx="372" cy="785" r="1.1"/>
+      </g>
+    </g>
+
+    <!-- CLOSE-RIGHT HERO STAINLESS DISSECTION TABLE -->
+    <g id="hero-right-table">
+      <!-- Broad soft contact shadow on speckled granite floor -->
+      <polygon points="1352,1080 1900,1080 1698,1012 1264,1012" fill="#4c5e70" opacity="0.2" filter="url(#floorShadow)"/>
+      <!-- Back tubular steel legs -->
+      <rect x="1280" y="766" width="14" height="250" fill="url(#steelLeg)"/>
+      <rect x="1674" y="766" width="14" height="250" fill="url(#steelLeg)"/>
+      <ellipse cx="1287" cy="1016" rx="10" ry="4" fill="#323942"/>
+      <ellipse cx="1681" cy="1016" rx="10" ry="4" fill="#323942"/>
+      <!-- Lower steel stretcher frame -->
+      <line x1="1287" y1="956" x2="1681" y2="956" stroke="#a4b2be" stroke-width="9"/>
+      <line x1="1287" y1="953" x2="1681" y2="953" stroke="#e4ebf1" stroke-width="2" opacity="0.8"/>
+      <line x1="1386" y1="1032" x2="1287" y2="956" stroke="#98a6b3" stroke-width="10"/>
+      <line x1="1864" y1="1032" x2="1681" y2="956" stroke="#98a6b3" stroke-width="10"/>
+      <!-- Central underside drain funnel, pipe & stainless bucket -->
+      <polygon points="1530,864 1572,864 1562,884 1540,884" fill="url(#steelApron)"/>
+      <rect x="1543" y="882" width="16" height="62" fill="url(#steelLeg)"/>
+      <polygon points="1516,938 1586,938 1578,1008 1524,1008" fill="url(#steelApron)" stroke="#8593a0" stroke-width="1.1"/>
+      <ellipse cx="1551" cy="938" rx="35" ry="7.5" fill="#95a3b0" stroke="#7c8a97" stroke-width="1"/>
+      <ellipse cx="1551" cy="1008" rx="27" ry="6" fill="#8b99a6"/>
+      <rect x="1530" y="948" width="9" height="54" fill="#ffffff" opacity="0.22"/>
+      <!-- Front tubular steel legs -->
+      <rect x="1377" y="864" width="19" height="218" fill="url(#steelLeg)"/>
+      <rect x="1855" y="864" width="19" height="218" fill="url(#steelLeg)"/>
+      <line x1="1386" y1="1032" x2="1864" y2="1032" stroke="#b6c3ce" stroke-width="11"/>
+      <line x1="1386" y1="1028" x2="1864" y2="1028" stroke="#eef3f7" stroke-width="2.5" opacity="0.85"/>
+      <!-- Outer stainless apron (front + left side receding to VP) -->
+      <rect x="1350" y="833" width="560" height="34" fill="url(#steelApron)" stroke="#8b99a6" stroke-width="1.1"/>
+      <line x1="1351" y1="836" x2="1909" y2="836" stroke="#f5f8fb" stroke-width="2" opacity="0.78"/>
+      <line x1="1351" y1="863" x2="1909" y2="863" stroke="#768491" stroke-width="1.4"/>
+      <polygon points="1350,833 1267,738 1267,766 1350,867" fill="url(#steelSide)" stroke="#8593a0" stroke-width="1.1"/>
+      <!-- Raised rolled steel perimeter rim -->
+      <polygon points="1267,738 1709,738 1910,833 1350,833" fill="url(#steelRim)" stroke="#92a0ad" stroke-width="1.3"/>
+      <polyline points="1268,739 1708,739 1908,832" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.82"/>
+      <!-- Inner recessed rim wall bevels -->
+      <polygon points="1278,743 1698,743 1690,750 1286,750" fill="#a7b4c0"/>
+      <polygon points="1278,743 1286,750 1366,822 1359,825" fill="#95a3b0"/>
+      <polygon points="1698,743 1690,750 1882,822 1895,825" fill="#c7d2dc"/>
+      <!-- Shallow dished stainless-steel top (4 planar facets converging to central drain 1551,782) -->
+      <polygon points="1286,750 1690,750 1551,782" fill="#e6edf3"/>
+      <polygon points="1286,750 1366,822 1551,782" fill="#ced9e2"/>
+      <polygon points="1366,822 1882,822 1551,782" fill="#dbe4ec"/>
+      <polygon points="1882,822 1690,750 1551,782" fill="#eff4f8"/>
+      <polygon points="1286,750 1690,750 1882,822 1366,822" fill="url(#steelDishR)" opacity="0.38" stroke="#96a4b1" stroke-width="1.1"/>
+      <!-- Folded-steel diagonal drain creases -->
+      <g stroke="#9eacb8" stroke-width="1.1" opacity="0.78">
+        <line x1="1286" y1="750" x2="1551" y2="782"/><line x1="1690" y1="750" x2="1551" y2="782"/>
+        <line x1="1366" y1="822" x2="1551" y2="782"/><line x1="1882" y1="822" x2="1551" y2="782"/>
+      </g>
+      <!-- Specular daylight window reflections -->
+      <polygon points="1564,750 1664,750 1816,822 1694,822" fill="url(#steelSpec)"/>
+      <polygon points="1402,750 1468,750 1552,822 1498,822" fill="url(#steelSpec)" opacity="0.65"/>
+      <!-- Central perforated circular drain -->
+      <ellipse cx="1551" cy="782" rx="18" ry="7.2" fill="#99a7b4" stroke="#6c7b88" stroke-width="1.2"/>
+      <ellipse cx="1551" cy="782.8" rx="13" ry="5" fill="#63717e"/>
+      <g fill="#37424c">
+        <circle cx="1551" cy="782.8" r="1.4"/>
+        <circle cx="1545" cy="782.8" r="1.2"/><circle cx="1557" cy="782.8" r="1.2"/>
+        <circle cx="1548" cy="780.5" r="1.1"/><circle cx="1554" cy="780.5" r="1.1"/>
+        <circle cx="1548" cy="785" r="1.1"/><circle cx="1554" cy="785" r="1.1"/>
+      </g>
+    </g>
+
+    <!-- Foreground Round Stainless-Steel Stools (framing bottom & sides cleanly) -->
+    <use href="#steel-stool" transform="translate(658,972) scale(1.04)"/>
+    <use href="#steel-stool" transform="translate(1262,972) scale(1.04)"/>
+    <use href="#steel-stool" transform="translate(132,1048) scale(1.16)"/>
+    <use href="#steel-stool" transform="translate(476,1054) scale(1.18)"/>
+    <use href="#steel-stool" transform="translate(1444,1054) scale(1.18)"/>
+    <use href="#steel-stool" transform="translate(1788,1048) scale(1.16)"/>
+  </g>
+
+  <!-- Subtle atmospheric daylight veil in center-upper area to keep quiz text effortlessly legible -->
+  <radialGradient id="calmCenterVeil" cx="50%" cy="44%" r="42%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+    <stop offset="65%" stop-color="#f7fafd" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <rect x="440" y="160" width="1040" height="620" fill="url(#calmCenterVeil)"/>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="nov-bone" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fffef7"/>
+      <stop offset="65%" stop-color="#ede3cd"/>
+      <stop offset="100%" stop-color="#d8caa7"/>
+    </radialGradient>
+    <linearGradient id="nov-shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b3546" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1b3546" stop-opacity="0.18"/>
+    </linearGradient>
+    <clipPath id="nov-lens">
+      <circle cx="122" cy="88" r="34"/>
+    </clipPath>
+  </defs>
+
+  <!-- Cranium and Facial Skeleton Base Wash -->
+  <path d="M48,84 C44,52 62,26 102,24 C140,22 164,48 162,82 C161,98 155,108 150,114 C142,122 138,130 134,142 C129,152 118,162 104,163 C92,164 86,158 84,148 C78,146 70,138 69,126 C68,118 72,112 72,106 C58,102 50,96 48,84 Z" fill="url(#nov-bone)"/>
+  <path d="M48,84 C44,52 62,26 102,24 C140,22 164,48 162,82 C161,98 155,108 150,114 C142,122 138,130 134,142 C129,152 118,162 104,163 C92,164 86,158 84,148 C78,146 70,138 69,126 C68,118 72,112 72,106 C58,102 50,96 48,84 Z" fill="url(#nov-shade)"/>
+
+  <!-- Cranial Sutures (Coronal and Squamosal) -->
+  <path d="M106,24 C104,36 108,48 116,56 C120,60 125,63 128,68" fill="none" stroke="#1b3546" stroke-width="1.2" stroke-dasharray="2,1.5"/>
+  <path d="M148,80 C140,78 132,83 126,90" fill="none" stroke="#1b3546" stroke-width="1.1" stroke-dasharray="2,1.5"/>
+
+  <!-- Temporal Fossa Hatching -->
+  <path d="M130,50 L138,55 M126,56 L137,63 M124,64 L134,70 M128,70 L136,76" stroke="#b8a882" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Left Orbit (Anterior-facing in 3/4) -->
+  <path d="M64,74 C62,64 74,62 84,64 C93,66 97,76 95,88 C93,98 80,100 72,97 C64,94 64,84 64,74 Z" fill="#24333c" stroke="#1b3546" stroke-width="2.4"/>
+  <!-- Superior Orbital Fissure hint -->
+  <path d="M78,74 C82,73 86,77 88,84 C84,85 78,81 78,74 Z" fill="#141d22"/>
+
+  <!-- Nasal Bones and Piriform Aperture -->
+  <path d="M92,67 L96,82 L89,86" fill="none" stroke="#1b3546" stroke-width="1.6"/>
+  <path d="M89,88 C93,85 96,87 96,93 C95,102 91,107 88,107 C85,107 85,99 89,88 Z" fill="#1b3546"/>
+
+  <!-- Zygomatic Arch & Temporal Process -->
+  <path d="M96,94 C108,91 126,92 142,104 C134,107 122,103 108,103" fill="#dfd3b5" stroke="#1b3546" stroke-width="2"/>
+
+  <!-- Maxilla & Maxillary Teeth -->
+  <path d="M76,114 C84,113 97,112 105,115 C104,119 103,124 98,126 C90,127 82,127 75,124 C75,120 75,116 76,114 Z" fill="#fffef2" stroke="#1b3546" stroke-width="1.8"/>
+  <path d="M80,114 L80,124 M85,113 L85,125 M91,113 L91,126 M97,114 L97,125 M101,115 L101,123" stroke="#1b3546" stroke-width="1.2"/>
+
+  <!-- Mandible: Ramus, Angle, Body, Mental Protuberance -->
+  <path d="M141,108 C144,118 141,128 132,135 L121,137 C118,148 111,157 103,158 C91,159 84,155 82,140 C78,139 74,132 77,129 C86,131 99,131 107,129 L118,127 C127,124 130,116 132,108" fill="#e9debe" stroke="#1b3546" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Mandibular Teeth -->
+  <path d="M79,127 C85,126 95,126 102,127 L100,133 C94,134 85,134 79,132 Z" fill="#fffef2" stroke="#1b3546" stroke-width="1.4"/>
+  <path d="M83,127 L83,132 M88,126 L88,133 M94,126 L94,133 M98,127 L98,132" stroke="#1b3546" stroke-width="1"/>
+  <!-- Mental Foramen -->
+  <circle cx="89" cy="144" r="1.3" fill="#1b3546"/>
+
+  <!-- Master Calvaria Contour -->
+  <path d="M48,84 C44,52 62,26 102,24 C140,22 164,48 162,82 C161,96 156,107 150,114" fill="none" stroke="#1b3546" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Magnified Field over Lateral Orbit & Temple -->
+  <g clip-path="url(#nov-lens)">
+    <circle cx="122" cy="88" r="34" fill="#d8eff8" fill-opacity="0.32"/>
+    <!-- Magnified Right Orbit lateral rim -->
+    <path d="M106,72 C105,64 114,63 121,65 C128,68 131,80 127,94 C123,104 112,104 107,98" fill="#24333c" stroke="#1b3546" stroke-width="2.8"/>
+    <!-- Magnified Zygomaticofrontal Suture & Trabeculae -->
+    <path d="M122,66 C124,72 129,76 136,77" fill="none" stroke="#1b3546" stroke-width="2.2" stroke-dasharray="3,1.5"/>
+    <path d="M126,92 C134,88 144,89 152,98" fill="none" stroke="#1b3546" stroke-width="2.6"/>
+    <!-- Intricate bone bone-hatching in lens -->
+    <path d="M112,82 L116,90 M117,80 L121,88 M132,78 L137,84 M136,70 L141,77" stroke="#1b3546" stroke-width="1.6"/>
+  </g>
+
+  <!-- Magnifying Glass: Rim, Glare, Handle -->
+  <circle cx="122" cy="88" r="34" fill="none" stroke="#1b3546" stroke-width="3.5"/>
+  <circle cx="122" cy="88" r="32" fill="none" stroke="#99d1e8" stroke-width="1.4"/>
+  <!-- Glare Arcs -->
+  <path d="M98,78 C102,66 116,58 130,58" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Brass Mount & Wooden Handle -->
+  <path d="M146,112 L153,119" stroke="#1b3546" stroke-width="5" stroke-linecap="round"/>
+  <path d="M152,118 L180,146" stroke="#7a4224" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M151,117 L178,144" stroke="#a35f37" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M176,142 L183,149" stroke="#1b3546" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

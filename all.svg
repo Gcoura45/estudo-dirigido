@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="200" height="200" rx="28"/>
+    </clipPath>
+
+    <radialGradient id="bgGrad" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#112b54"/>
+      <stop offset="55%" stop-color="#0a1b38"/>
+      <stop offset="100%" stop-color="#050d1e"/>
+    </radialGradient>
+
+    <radialGradient id="xrayAura" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="bodyFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="22%" stop-color="#0ea5e9" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.11"/>
+      <stop offset="78%" stop-color="#0ea5e9" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.34"/>
+    </linearGradient>
+
+    <linearGradient id="bodyRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <linearGradient id="armFadeGrad" x1="0" y1="124" x2="0" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+
+    <linearGradient id="trunkFadeGrad" x1="0" y1="188" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+
+    <mask id="bodyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect x="0" y="0" width="63" height="200" fill="url(#armFadeGrad)"/>
+      <rect x="137" y="0" width="63" height="200" fill="url(#armFadeGrad)"/>
+      <rect x="63" y="0" width="74" height="200" fill="url(#trunkFadeGrad)"/>
+    </mask>
+
+    <radialGradient id="brainGrad" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fde2f0"/>
+      <stop offset="45%" stop-color="#f48fb8"/>
+      <stop offset="100%" stop-color="#a8346a"/>
+    </radialGradient>
+
+    <radialGradient id="lungLGrad" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#ffd6dc"/>
+      <stop offset="52%" stop-color="#f28b97"/>
+      <stop offset="100%" stop-color="#b8465a"/>
+    </radialGradient>
+
+    <radialGradient id="lungRGrad" cx="62%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#ffd6dc"/>
+      <stop offset="52%" stop-color="#f28b97"/>
+      <stop offset="100%" stop-color="#b8465a"/>
+    </radialGradient>
+
+    <radialGradient id="heartGrad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ff6b81"/>
+      <stop offset="42%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1320"/>
+    </radialGradient>
+
+    <radialGradient id="liverGrad" cx="32%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#d96543"/>
+      <stop offset="48%" stop-color="#962d1a"/>
+      <stop offset="100%" stop-color="#52140b"/>
+    </radialGradient>
+
+    <radialGradient id="stomachGrad" cx="58%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffdfb3"/>
+      <stop offset="48%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#a8360a"/>
+    </radialGradient>
+
+    <radialGradient id="kidneyGrad" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ec8cd6"/>
+      <stop offset="48%" stop-color="#a22c7e"/>
+      <stop offset="100%" stop-color="#521142"/>
+    </radialGradient>
+
+    <radialGradient id="colonGrad" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f2b8a2"/>
+      <stop offset="52%" stop-color="#c66754"/>
+      <stop offset="100%" stop-color="#782c24"/>
+    </radialGradient>
+
+    <linearGradient id="smallIntGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="50%" stop-color="#f6b278"/>
+      <stop offset="100%" stop-color="#d47842"/>
+    </linearGradient>
+
+    <radialGradient id="bladderGrad" cx="42%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="48%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+
+    <filter id="blueGlow" x="-18%" y="-12%" width="136%" height="124%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-22%" y="-22%" width="144%" height="144%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Dark navy radiology card background -->
+    <rect width="200" height="200" fill="url(#bgGrad)"/>
+    <ellipse cx="100" cy="106" rx="76" ry="88" fill="url(#xrayAura)"/>
+
+    <!-- Subtle x-ray silhouette + skeletal layer -->
+    <g mask="url(#bodyMask)">
+      <!-- Subtle ears -->
+      <path d="M82,30 C79.5,30.5 79.2,35.5 80.5,38.5 C81.2,40 82.5,40.2 83.2,39" fill="#38bdf8" fill-opacity="0.18" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1"/>
+      <path d="M118,30 C120.5,30.5 120.8,35.5 119.5,38.5 C118.8,40 117.5,40.2 116.8,39" fill="#38bdf8" fill-opacity="0.18" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1"/>
+
+      <!-- Outer luminous aura stroke -->
+      <path d="M100,11 C111,11 118,18 118,29 C118,35 117,40 115,44 C113,48 109,52 108,55 C108,59 110,62 115,64 C123,66 135,66 142,70 C150,74 154,83 154,95 C154,112 152,132 150,156 L140,156 C140,134 140,114 139,98 C138.5,93.5 136,92 134.5,93.5 C133.5,104 133,115 131.5,126 C131,133 131,140 132.5,148 C134.5,158 135,169 134,181 C133,189 131,195 129,200 L106,200 C103,195 97,195 94,200 L71,200 C69,195 67,189 66,181 C65,169 65.5,158 67.5,148 C69,140 69,133 68.5,126 C67,115 66.5,104 65.5,93.5 C64,92 61.5,93.5 61,98 C60,114 60,134 60,156 L50,156 C48,132 46,112 46,95 C46,83 50,74 58,70 C65,66 77,66 85,64 C90,62 92,59 92,55 C91,52 87,48 85,44 C83,40 82,35 82,29 C82,18 89,11 100,11 Z"
+            fill="url(#bodyFill)" stroke="url(#bodyRim)" stroke-width="1.6" filter="url(#blueGlow)"/>
+
+      <!-- Facial chin/jaw & skull rim hints -->
+      <path d="M88,45 C91,50.5 95.5,53.5 100,53.5 C104.5,53.5 109,50.5 112,45" fill="none" stroke="#bae6fd" stroke-opacity="0.34" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M84.5,29 C84.5,18.5 91,13.5 100,13.5 C109,13.5 115.5,18.5 115.5,29" fill="none" stroke="#e0f2fe" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round"/>
+
+      <!-- X-ray skeletal landmarks: spine, clavicles, humeri, ribs, pelvis -->
+      <g fill="none" stroke="#bae6fd" stroke-linecap="round">
+        <!-- Spine segments -->
+        <g stroke-width="3.6" stroke-dasharray="2.4 3" stroke-opacity="0.22">
+          <line x1="100" y1="53" x2="100" y2="168"/>
+        </g>
+        <!-- Clavicles -->
+        <path d="M97,68 C87,66 74,67 61,70" stroke-width="2.4" stroke-opacity="0.34"/>
+        <path d="M103,68 C113,66 126,67 139,70" stroke-width="2.4" stroke-opacity="0.34"/>
+        <!-- Humeral heads & upper shafts -->
+        <path d="M55,81 C51.5,82 51.5,88 53,93 L54,142" stroke-width="3.2" stroke-opacity="0.16"/>
+        <path d="M145,81 C148.5,82 148.5,88 147,93 L146,142" stroke-width="3.2" stroke-opacity="0.16"/>
+        <!-- Back ribs -->
+        <g stroke-width="1.6" stroke-opacity="0.20">
+          <path d="M97,75 C83,75 73,78 69,84"/>
+          <path d="M103,75 C117,75 127,78 131,84"/>
+          <path d="M97,83 C81,83 70,86 67.5,93"/>
+          <path d="M103,83 C119,83 130,86 132.5,93"/>
+          <path d="M97,91 C81,91 70,94 68,101"/>
+          <path d="M103,91 C119,91 130,94 132,101"/>
+          <path d="M97,99 C82,99 71,102 69,109"/>
+          <path d="M103,99 C118,99 129,102 131,109"/>
+          <path d="M96,107 C83,107 73,110 71,116"/>
+          <path d="M104,107 C117,107 127,110 129,116"/>
+        </g>
+      </g>
+
+      <!-- Pelvis x-ray wings -->
+      <path d="M93,166 C87,156 76,151 70,155 C66.5,158 67,168 71,176 C75,184 82,190 92,191 C96,191.5 98,189.5 100,189.5 C102,189.5 104,191.5 108,191 C118,190 125,184 129,176 C133,168 133.5,158 130,155 C124,151 113,156 107,166"
+            fill="#7dd3fc" fill-opacity="0.11" stroke="#bae6fd" stroke-opacity="0.30" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Pelvic obturator / hip socket hints -->
+      <ellipse cx="83" cy="182" rx="4.5" ry="3.2" fill="#08162e" fill-opacity="0.35" stroke="#bae6fd" stroke-opacity="0.22" stroke-width="1"/>
+      <ellipse cx="117" cy="182" rx="4.5" ry="3.2" fill="#08162e" fill-opacity="0.35" stroke="#bae6fd" stroke-opacity="0.22" stroke-width="1"/>
+    </g>
+
+    <!-- ORGAN LAYER -->
+    <!-- 1. Brain -->
+    <g filter="url(#softGlow)">
+      <!-- Cerebellum base hint -->
+      <ellipse cx="100" cy="36.5" rx="7.5" ry="3.2" fill="#9d2c5e" opacity="0.85"/>
+      <!-- Left hemisphere (viewer's left) -->
+      <path d="M99.4,15.8 C91.8,15.3 85.4,20 85.4,27.2 C85.4,32.6 88.5,36.2 93,36.6 C96,36.8 98.4,35.6 99.4,33.8 Z"
+            fill="url(#brainGrad)" stroke="#7c1d4c" stroke-opacity="0.5" stroke-width="0.6"/>
+      <!-- Right hemisphere (viewer's right) -->
+      <path d="M100.6,15.8 C108.2,15.3 114.6,20 114.6,27.2 C114.6,32.6 111.5,36.2 107,36.6 C104,36.8 101.6,35.6 100.6,33.8 Z"
+            fill="url(#brainGrad)" stroke="#7c1d4c" stroke-opacity="0.5" stroke-width="0.6"/>
+      <!-- Gyri/sulci folds -->
+      <g fill="none" stroke="#881d52" stroke-width="1.05" stroke-linecap="round" opacity="0.65">
+        <path d="M96.5,19 C92,18.5 89.5,21.5 91.5,24 C93,26 96.5,25 97,27.5"/>
+        <path d="M88,26.5 C88,29.5 91,31.5 94.5,30.5 C96.5,30 97.5,31.5 96.5,33.5"/>
+        <path d="M89.5,33.2 C91.5,34.5 94,34.2 95.5,32.8"/>
+        <path d="M103.5,19 C108,18.5 110.5,21.5 108.5,24 C107,26 103.5,25 103,27.5"/>
+        <path d="M112,26.5 C112,29.5 109,31.5 105.5,30.5 C103.5,30 102.5,31.5 103.5,33.5"/>
+        <path d="M110.5,33.2 C108.5,34.5 106,34.2 104.5,32.8"/>
+      </g>
+      <!-- Highlight sheen -->
+      <path d="M90,21 C92,18 95.5,17.5 97.5,18.2" fill="none" stroke="#fff1f7" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+      <path d="M110,21 C108,18 104.5,17.5 102.5,18.2" fill="none" stroke="#fff1f7" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <!-- 2. Trachea & Main Bronchi -->
+    <g stroke-linecap="round" fill="none">
+      <path d="M100,56 L100,76 M100,75 L91,82 M100,75 L109,82" stroke="#93c5fd" stroke-width="4" opacity="0.48"/>
+      <path d="M100,57 L100,74" stroke="#e0f2fe" stroke-width="2.6" stroke-dasharray="1.3 1.7" opacity="0.72"/>
+    </g>
+
+    <!-- 3. Lungs -->
+    <g>
+      <!-- Right lung (viewer's left) -->
+      <path d="M96.2,72.5 C94,68.5 86.5,68 80.5,73 C73.5,79 69,90 69,101.5 C69,106.5 72,108.5 77.5,107.2 C83.5,105.8 89.5,105.5 94.2,106.5 C96.2,107 97,103.5 97,97.5 C97,88.5 97,77.5 96.2,72.5 Z"
+            fill="url(#lungLGrad)" fill-opacity="0.92" stroke="#882d3f" stroke-opacity="0.45" stroke-width="0.7"/>
+      <!-- Left lung (viewer's right, with cardiac notch) -->
+      <path d="M103.8,72.5 C106,68.5 113.5,68 119.5,73 C126.5,79 131,90 131,102.5 C131,107.5 128,109.5 122.5,108.2 C117.5,107 115,106 112.5,103.8 C109.5,101 108.5,95.5 107.5,90 C106.5,84 103.2,77.5 103.8,72.5 Z"
+            fill="url(#lungRGrad)" fill-opacity="0.92" stroke="#882d3f" stroke-opacity="0.45" stroke-width="0.7"/>
+      <!-- Soft highlights & subtle fissure cues -->
+      <path d="M84,74 C78,79 74,88 73.5,97" fill="none" stroke="#ffe4e8" stroke-width="1.6" stroke-linecap="round" opacity="0.42"/>
+      <path d="M116,74 C122,79 126,88 126.5,97" fill="none" stroke="#ffe4e8" stroke-width="1.6" stroke-linecap="round" opacity="0.42"/>
+      <path d="M72.5,96 C80,94.5 88,91.5 94.5,87" fill="none" stroke="#9f3649" stroke-width="0.8" stroke-linecap="round" opacity="0.38"/>
+      <path d="M127.5,97 C121,94.5 114,91 108.5,86.5" fill="none" stroke="#9f3649" stroke-width="0.8" stroke-linecap="round" opacity="0.38"/>
+      <!-- Faint x-ray rib overlay across lungs -->
+      <g fill="none" stroke="#e0f2fe" stroke-width="1.1" stroke-linecap="round" opacity="0.14">
+        <path d="M71,86 C78,84 86,83 94,84"/>
+        <path d="M70,95 C78,93 86,92 94,93"/>
+        <path d="M129,86 C122,84 114,83 106,84"/>
+        <path d="M130,95 C122,93 115,92 109,93"/>
+      </g>
+    </g>
+
+    <!-- 4. Heart (apex pointing to patient's left = viewer's right) -->
+    <g filter="url(#softGlow)">
+      <!-- Superior vena cava (blue accent) -->
+      <path d="M95.5,85 L94.5,76.5" fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M95.5,85 L94.5,76.5" fill="none" stroke="#93c5fd" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+      <!-- Aortic arch -->
+      <path d="M99.5,85 C98.5,76.5 104.5,75.5 106.5,81.5" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M100.5,77.5 L100.2,74.5 M103,77.2 L103.5,74.5" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Heart ventricles & atria, apex down-right -->
+      <path d="M100,82.5 C95,82.5 92,86.5 92.6,92.5 C93.2,98.8 99.5,104.5 108.5,108.8 C112,110.3 114,108.2 113.4,104 C112.8,98 111.2,91 108.2,86.2 C106.2,83.2 103.2,82.5 100,82.5 Z"
+            fill="url(#heartGrad)" stroke="#5c0b16" stroke-opacity="0.55" stroke-width="0.7"/>
+      <!-- Subtle coronary & glossy highlight -->
+      <path d="M97,87 C96.5,91.5 99.5,96 105.5,101.5" fill="none" stroke="#ff99aa" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
+      <path d="M105,88 C105.5,93 107.5,98 110,104" fill="none" stroke="#60a5fa" stroke-width="0.8" stroke-linecap="round" opacity="0.4"/>
+    </g>
+
+    <!-- 5. Subtle Ureters (behind intestines, connecting kidneys to bladder) -->
+    <g fill="none" stroke="#fde047" stroke-width="1" stroke-linecap="round" opacity="0.24">
+      <path d="M80,136 C84,148 91,164 96,174"/>
+      <path d="M120,131 C116,145 109,164 104,174"/>
+    </g>
+
+    <!-- 6. Both Kidneys (Right kidney on viewer's LEFT is slightly LOWER than left kidney on viewer's RIGHT) -->
+    <g>
+      <!-- Right kidney (viewer's left, lower: y=126..142) -->
+      <path d="M78.5,126.5 C74,126 71.2,129.5 71.2,134.2 C71.2,139 74,142.2 78.5,141.6 C81,141.3 82,139 81,136.8 C79.8,135.2 79.8,133 81,131.3 C82,129.1 81,126.8 78.5,126.5 Z"
+            fill="url(#kidneyGrad)" stroke="#3d0b30" stroke-opacity="0.6" stroke-width="0.7"/>
+      <path d="M74.5,129.5 C73.2,131.8 73.2,136 74.5,138.2" fill="none" stroke="#f5b8e8" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- Left kidney (viewer's right, higher: y=121..137) -->
+      <path d="M121.5,121.5 C126,121 128.8,124.5 128.8,129.2 C128.8,134 126,137.2 121.5,136.6 C119,136.3 118,134 119,131.8 C120.2,130.2 120.2,128 119,126.3 C118,124.1 119,121.8 121.5,121.5 Z"
+            fill="url(#kidneyGrad)" stroke="#3d0b30" stroke-opacity="0.6" stroke-width="0.7"/>
+      <path d="M125.5,124.5 C126.8,126.8 126.8,131 125.5,133.2" fill="none" stroke="#f5b8e8" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    <!-- 7. Stomach (viewer's right) -->
+    <g>
+      <path d="M103,109 C107,107 115,107.5 119,112 C122.5,116.5 122,124.5 117,129.5 C112.5,133.5 104.5,133 99.5,129 C97,127 97,124 99.5,123.5 C103.5,123 106,121 106.5,117.5 C107,114 104.5,112 103,109 Z"
+            fill="url(#stomachGrad)" stroke="#7c2808" stroke-opacity="0.55" stroke-width="0.7"/>
+      <path d="M116.5,113 C119.5,117 119,123.5 114.5,127.5 C111.5,130 107,130.5 103.5,129" fill="none" stroke="#ffedd5" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    <!-- 8. Liver (viewer's left, tapering across midline over upper edge of stomach) -->
+    <g>
+      <path d="M71,121 C70.5,112.5 75.5,106.2 84.5,105.5 C92.5,104.8 100.5,107.5 106.8,111.5 C108.2,112.4 107.2,114.8 104.2,115.8 C98,117.8 91,120.2 84.5,124.2 C79,127.6 71.4,126.8 71,121 Z"
+            fill="url(#liverGrad)" stroke="#3d0e06" stroke-opacity="0.6" stroke-width="0.7"/>
+      <path d="M75,115 C77.5,110 83,108 90,108" fill="none" stroke="#f09a7a" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+      <path d="M93,106.8 C92.5,110.5 91.5,114.5 90.5,118.5" fill="none" stroke="#451007" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/>
+    </g>
+
+    <!-- 9. Small Intestine (coiled loops inside the colon frame) -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M91.5,144.5 C100,143.5 110.5,144 111.5,147 C112.5,150 89,149.5 88.2,152.8 C87.5,156.2 112.5,155.5 111.5,158.8 C110.5,162 89.5,161.2 90.5,164.2 C91.5,166.8 103.5,166.2 108,164.8"
+            stroke="#7c3418" stroke-width="6.8" opacity="0.75"/>
+      <path d="M91.5,144.5 C100,143.5 110.5,144 111.5,147 C112.5,150 89,149.5 88.2,152.8 C87.5,156.2 112.5,155.5 111.5,158.8 C110.5,162 89.5,161.2 90.5,164.2 C91.5,166.8 103.5,166.2 108,164.8"
+            stroke="url(#smallIntGrad)" stroke-width="5.1"/>
+      <path d="M93,144.2 C100,143.6 108,144 110.2,145.6 M90.5,151.6 C97,151 106,151.5 109.5,153 M90.5,157.8 C98,157 107,157.5 110,158.6 M92,164 C97,165.4 103,165.4 106.5,164.5"
+            stroke="#fff7ed" stroke-width="1.15" opacity="0.55"/>
+    </g>
+
+    <!-- 10. Large Intestine (Colon with haustra pouches) -->
+    <g>
+      <!-- Backing shadow contour -->
+      <path d="M82,164 L81.5,151 C81.5,144 83,139.5 87,139 C95,138.8 105,139.5 114.5,138.5 C118,138.5 118.5,143 118.5,151 L118,159 C117.5,164.5 113,167.5 105,168.5 C102,169 100,170 100,171.5"
+            fill="none" stroke="#4f1b18" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+      <!-- Haustra pouches -->
+      <g fill="url(#colonGrad)" stroke="#61221e" stroke-opacity="0.55" stroke-width="0.6">
+        <ellipse cx="100" cy="170.5" rx="3.4" ry="3.3"/>
+        <ellipse cx="105.2" cy="168.5" rx="3.9" ry="3.4"/>
+        <ellipse cx="111.5" cy="167" rx="4" ry="3.6"/>
+        <ellipse cx="116.5" cy="163" rx="4.1" ry="4"/>
+        <ellipse cx="118.2" cy="157" rx="4.1" ry="4.2"/>
+        <ellipse cx="118.6" cy="150.5" rx="4.1" ry="4.2"/>
+        <ellipse cx="118" cy="144" rx="4.1" ry="4.1"/>
+        <ellipse cx="115" cy="138.6" rx="4.2" ry="3.9"/>
+        <ellipse cx="109.5" cy="138.8" rx="4" ry="3.8"/>
+        <ellipse cx="103.5" cy="139.5" rx="4" ry="3.8"/>
+        <ellipse cx="97.5" cy="139.5" rx="4" ry="3.8"/>
+        <ellipse cx="91.5" cy="138.8" rx="4" ry="3.8"/>
+        <ellipse cx="85.8" cy="139.5" rx="4.2" ry="3.9"/>
+        <ellipse cx="82.4" cy="144.6" rx="4.1" ry="4"/>
+        <ellipse cx="81.6" cy="151" rx="4.1" ry="4.2"/>
+        <ellipse cx="81.6" cy="157.5" rx="4.1" ry="4.2"/>
+        <ellipse cx="82.2" cy="164" rx="4.3" ry="4.3"/>
+      </g>
+      <!-- Soft sheen along colon -->
+      <path d="M80.5,162 L80.3,146 C80.5,141 83,138.2 88,137.8 M94,138 C100,138.5 106,138.3 113,137.6 M117,144 L117.3,159"
+            fill="none" stroke="#ffd8c7" stroke-width="1.1" stroke-linecap="round" opacity="0.42"/>
+    </g>
+
+    <!-- 11. Urinary Bladder -->
+    <g filter="url(#softGlow)">
+      <path d="M100,188 L100,191.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+      <path d="M100,172.5 C94.5,172.5 91.2,176 91.8,180.8 C92.3,184.8 96.6,187.8 100,188.8 C103.4,187.8 107.7,184.8 108.2,180.8 C108.8,176 105.5,172.5 100,172.5 Z"
+            fill="url(#bladderGrad)" stroke="#854d0e" stroke-opacity="0.6" stroke-width="0.7"/>
+      <path d="M95.5,176.2 C97.2,174.8 100.5,174.6 103,175.8" fill="none" stroke="#fefce8" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+    </g>
+
+    <!-- Crisp subtle inner rim border for the rounded navy card -->
+    <rect x="1" y="1" width="198" height="198" rx="27" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
+  </g>
+</svg>

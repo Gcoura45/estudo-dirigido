@@ -3,10 +3,10 @@
   const L = "abcde", clean = s => String(s).replace(/\*\*/g, "").replace(/→/g, ", depois, ");
   function speech(q) {
     if (q.t === "vf") return "Verdadeiro ou falso? " + q.items.map(i => clean(i[0])).join(" ");
-    let t = clean(q.q || "");
+    let t = clean(q.q || "").replace(/as lacunas/i, "o texto");  // the word "lacuna" is never spoken
     if (q.t === "mc") t += " " + q.o.map((o, j) => `Alternativa ${L[j].toUpperCase()}: ${clean(o).replace(/\.$/, "")}.`).join(" ");
     if (q.t === "match") t += " Opções: " + q.cols.map((c, j) => `${j + 1}, ${c}.`).join(" ") + " Descrições: " + q.rows.map(r => clean(r[0])).join(" ");
-    if (q.t === "fill") t += " " + clean(q.text).replace(/__/g, "lacuna") + " Opções: " + q.bank.map((b, j) => `${j + 1}, ${b}.`).join(" ");
+    if (q.t === "fill") t += " " + clean(q.text).replace(/__/g, "[pausa]")  /* p3/voz.py records it as silence */ + " Opções: " + q.bank.map((b, j) => `${j + 1}, ${b}.`).join(" ");
     return t.trim();
   }
   // lido depois do som de acerto/erro; vazio quando não há gabarito (dissertativa)

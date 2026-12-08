@@ -77,6 +77,10 @@
     .dsp-btn-reset{width:100%;min-height:44px;padding:10px 12px;background:#0e1417;color:#cde5ef;border:1px solid #29404d;border-radius:8px;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;margin-top:12px;transition:background .2s,border-color .2s,color .2s;}
     .dsp-btn-reset:hover{background:#1b2a33;border-color:#9fd3e8;color:#fff;}
     .dsp-btn-reset.confirming{background:#8c1d1a;border-color:#d8453f;color:#fff;}
+    .dsp-btn-erradas{width:100%;min-height:44px;margin:0 0 12px;padding:10px 12px;background:#8c1d1a;color:#fff;border:1px solid #d8453f;border-radius:8px;font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer;}
+    .dsp-btn-erradas:hover{background:#a8241f;}
+    .dsp-btn-erradas:focus-visible{outline:2px solid #9fd3e8;outline-offset:2px;}
+    body.round .dsp-btn-erradas{display:none;}
     @media(min-width:960px){body{box-sizing:border-box;padding-right:300px;}#desemp{position:fixed;right:20px;top:20px;width:260px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;z-index:20;scrollbar-width:thin;scrollbar-color:#29404d #121b20;}}
     @media(max-width:959px){#desemp{width:calc(100% - 24px);max-width:640px;margin:24px auto 16px;}}
     @media(prefers-reduced-motion:reduce){#desemp,#desemp *{transition:none!important;animation:none!important;}}
@@ -90,6 +94,7 @@
   aside.innerHTML =
     '<h2><span>Desempenho</span><span class="dsp-cnt"></span></h2>' +
     '<div class="dsp-sr" role="status" aria-live="polite" aria-atomic="true"></div>' +
+    '<button type="button" class="dsp-btn-erradas" hidden></button>' +
     '<p class="dsp-empty">Responda às questões para acompanhar seu desempenho por seção.</p>' +
     '<div class="dsp-body" hidden>' +
       '<div class="dsp-ring-wrap"><svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle class="dsp-ring-bg" cx="40" cy="40" r="35"/><circle class="dsp-ring-val" cx="40" cy="40" r="35"/></svg><div class="dsp-ring-txt"><span class="dsp-sr">Aproveitamento geral: </span><span class="dsp-pct">0%</span></div></div>' +
@@ -120,6 +125,18 @@
     d.className = 'dsp-dot'; d.setAttribute('aria-hidden', 'true');
     histEl.appendChild(d); return d;
   });
+
+  // keys of questions whose last answer was wrong; a right answer takes the question out
+  const KEY_ERR = 'ed-erradas', errBtn = $('.dsp-btn-erradas');
+  let erradas = new Set();
+  try { const v = JSON.parse(localStorage.getItem(KEY_ERR)); if (Array.isArray(v)) erradas = new Set(v.filter(x => typeof x === 'string')); } catch (e) {}
+  function renderErradas() {
+    try { localStorage.setItem(KEY_ERR, JSON.stringify([...erradas])); } catch (e) {}
+    errBtn.hidden = !erradas.size;
+    errBtn.textContent = `Fazer só as que errei (${erradas.size})`;
+  }
+  errBtn.addEventListener('click', () => window.refazerErradas && window.refazerErradas());
+  renderErradas();
 
   function announce(msg) { liveEl.textContent = ''; requestAnimationFrame(() => { liveEl.textContent = msg; }); }
   function setResetUI(pending) {
@@ -168,15 +185,17 @@
       setResetUI(true); announce('Toque novamente para confirmar e zerar seu desempenho.');
       resetTimer = setTimeout(() => setResetUI(false), 4000);
     } else {
-      setResetUI(false); data = defState(); save(); render(); announce('Desempenho zerado.'); aside.focus();
+      setResetUI(false); data = defState(); save(); erradas.clear(); renderErradas(); render(); announce('Desempenho zerado.'); aside.focus();
     }
   });
   btnReset.addEventListener('keydown', e => { if (e.key === 'Escape' && resetPending) { setResetUI(false); announce('Cancelado.'); } });
 
   window.DESEMPENHO = {
-    registrar(secao, acertou) {
+    erradas: () => new Set(erradas),
+    registrar(secao, acertou, chave) {
       if (typeof secao !== 'string' || !SEC_SET.has(secao)) return;
       const ok = Boolean(acertou);
+      if (chave) { if (ok) erradas.delete(chave); else erradas.add(chave); renderErradas(); }
       if (resetPending) setResetUI(false);
       data.s[secao].t++;
       if (ok) { data.s[secao].c++; data.cur++; if (data.cur > data.max) data.max = data.cur; } else { data.cur = 0; }
