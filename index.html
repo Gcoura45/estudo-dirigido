@@ -218,6 +218,9 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
 @media (max-width: 420px) { .voz, .voz-on { gap: 0.35rem; } .voz-btn { padding: 0.3rem 0.65rem; font-size: 0.72rem; } .voz-vol { width: 4.5rem; } }
 
 .voz [hidden], .voz[hidden] { display: none; }
+.voz-vel { display: inline-flex; align-items: center; gap: 0.3rem; }
+.voz-vel output { min-width: 3.2rem; text-align: center; color: var(--film); font: 500 0.78rem/1.2 var(--f-mono); }
+.voz-btn:disabled { opacity: 0.4; cursor: default; border-color: #ffffff40; color: var(--film); }
 </style>
 
 <main class="wrap">
@@ -226,7 +229,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
     <h1>Estudos <em>dirigidos</em></h1>
     <span class="byline">criado por <span class="rainbow">GCOURA45</span></span>
     <p class="sub" id="sub">Escolha uma opção. Estudos dirigidos dos PDFs e perguntas novas, com gabarito e explicação.</p>
-    <div class="voz"><button class="voz-btn" id="vozLig" type="button" aria-pressed="false">Áudio desligado</button><span class="voz-on" hidden><input type="range" class="voz-vol" id="vozVol" min="0" max="100" aria-label="Volume da voz"><button class="voz-btn voz-rep" id="vozRep" type="button">Ouvir de novo</button></span></div>
+    <div class="voz"><button class="voz-btn" id="vozLig" type="button" aria-pressed="false">Áudio desligado</button><span class="voz-on" hidden><input type="range" class="voz-vol" id="vozVol" min="0" max="100" aria-label="Volume da voz"><button class="voz-btn" id="vozPausa" type="button" disabled>Pausar</button><button class="voz-btn voz-rep" id="vozRep" type="button">Ouvir de novo</button><span class="voz-vel"><button class="voz-btn" id="velMenos" type="button" aria-label="Diminuir velocidade">−</button><output id="velTxt" aria-label="Velocidade da voz"></output><button class="voz-btn" id="velMais" type="button" aria-label="Aumentar velocidade">+</button></span></span></div>
   </header>
   <div class="ecg" aria-hidden="true"><svg id="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="base" d="M0 34H1200"/></svg><span class="read" id="bpm"></span></div>
   <section id="app" aria-live="polite"></section>
@@ -268,13 +271,23 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
   const audio = new Audio(); let voz = false, falando = null, depois = 0;
   const lig = document.getElementById("vozLig"), vol = document.getElementById("vozVol");
   const play = () => { if (voz && falando) { audio.src = VOZ.name(falando); audio.play().catch(() => {}); } };
-  function say(t) { if (t === falando) return; clearTimeout(depois); falando = t; audio.pause(); play(); }
+  function say(t) { if (t === falando) return; clearTimeout(depois); falando = t; audio.pause(); if (!t) { audio.removeAttribute("src"); audio.load(); } play(); }
   function setVoz(on) { clearTimeout(depois); voz = on; lig.setAttribute("aria-pressed", on); lig.textContent = on ? "Áudio ligado" : "Áudio desligado";
     document.querySelector(".voz-on").hidden = !on; store.set("ed-voz", on); if (on) play(); else audio.pause(); }
   vol.value = store.get("ed-vol") ?? 35; audio.volume = vol.value / 100;
   vol.oninput = () => { audio.volume = vol.value / 100; store.set("ed-vol", +vol.value); };
   lig.onclick = () => setVoz(!voz);
   document.getElementById("vozRep").onclick = play;
+  // speed is not stored on purpose: every visit starts at 1.45x
+  const VELS = [0.7, 0.85, 1, 1.15, 1.3, 1.45, 1.6, 1.75, 1.9, 2.05];
+  const velMenos = document.getElementById("velMenos"), velMais = document.getElementById("velMais"), pausa = document.getElementById("vozPausa");
+  let passo = 5;
+  function setVel(i) { passo = Math.max(0, Math.min(VELS.length - 1, i)); audio.defaultPlaybackRate = audio.playbackRate = VELS[passo];
+    document.getElementById("velTxt").textContent = String(VELS[passo]).replace(".", ",") + "x"; velMenos.disabled = !passo; velMais.disabled = passo === VELS.length - 1; }
+  velMenos.onclick = () => setVel(passo - 1); velMais.onclick = () => setVel(passo + 1); setVel(passo);
+  const botaoPausa = () => { pausa.disabled = !audio.getAttribute("src") || audio.ended; pausa.textContent = !pausa.disabled && audio.paused ? "Continuar" : "Pausar"; };
+  ["play", "pause", "ended", "emptied"].forEach(e => audio.addEventListener(e, botaoPausa));
+  pausa.onclick = () => { if (audio.paused) audio.play().catch(() => {}); else { clearTimeout(depois); audio.pause(); } };
   setVoz(!!store.get("ed-voz"));
 
   // right = "plim" (two bright bells), wrong = low buzz; follows the audio button and volume
@@ -412,7 +425,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
   function renderKeep(k) {
     const y = window.scrollY; renderEd(); window.scrollTo({ top: y });
     const c = app.querySelector(`.qcard[data-k="${k}"]`), q = ed.qs[k];
-    if (c && S[k].done && total(q)) { const ok = scored(q, S[k]) === total(q); c.classList.add(ok ? "hit" : "miss"); som(ok, VOZ.answer(q)); }
+    if (c && S[k].done && total(q)) { const ok = scored(q, S[k]) === total(q); c.classList.add(ok ? "hit" : "miss"); som(ok, VOZ.answer(q)); DESEMPENHO.registrar((q._e || ed).tag, ok); }
   }
 
   // ---- quick true/false review (mixes the V/F items of the three guides)
@@ -441,7 +454,7 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
       app.querySelectorAll(".choice").forEach(b => b.onclick = () => answer(b.dataset.v === "1"));
       const nx = document.getElementById("next"); if (nx) { nx.onclick = next; nx.focus({ preventScroll: true }); }
     }
-    function answer(v) { if (picks.length > i) return; const ok = v === QS[i].a; picks.push({ v, ok }); beat(i, QS.length, ok); render(); som(ok, VOZ.answer({ t: "vf", items: [[QS[i].t, QS[i].a, QS[i].w]] })); }
+    function answer(v) { if (picks.length > i) return; const ok = v === QS[i].a; picks.push({ v, ok }); beat(i, QS.length, ok); DESEMPENHO.registrar(QS[i].s.split(" · ")[0], ok); render(); som(ok, VOZ.answer({ t: "vf", items: [[QS[i].t, QS[i].a, QS[i].w]] })); }
     function next() { if (picks.length > i) { i++; render(); window.scrollTo({ top: 0 }); } }
     function report() {
       const hits = picks.filter(p => p.ok).length, pct = Math.round(hits / QS.length * 100);
@@ -465,4 +478,4 @@ body { padding-bottom: max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
   home();
 })();
 </script>
-
+<script src="desempenho.js" charset="utf-8"></script>
