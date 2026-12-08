@@ -35,7 +35,7 @@ window.EDS = [
     [
      "O órgão vestibulococlear (ou orelha interna) é responsável exclusivamente pela audição, sendo que a função de equilíbrio é processada inteiramente pelo cerebelo e por receptores de propriocepção localizados nos músculos e articulações.",
      false,
-     "O órgão vestibulococlear (orelha interna) atua tanto na audição (cóclea) quanto no equilíbrio (vestíbulo e ductos semicirculares)."
+     "O órgão vestibulococlear é a orelha inteira (externa, média e interna). A orelha interna atua tanto na audição (cóclea) quanto no equilíbrio (vestíbulo e ductos semicirculares)."
     ]
    ]
   },
@@ -63,7 +63,7 @@ window.EDS = [
     [
      "Situa-se por trás do ligamento largo do útero e logo abaixo da tuba uterina, possuindo 3 ligamentos de sustentação.",
      2,
-     "O ovário situa-se posteriormente ao ligamento largo e inferiormente à tuba uterina, sustentado pelo ligamento suspensor, ligamento próprio do ovário e mesovário."
+     "O ovário situa-se posteriormente ao ligamento largo e inferiormente à tuba uterina, sustentado pelo ligamento suspensor e pelo ligamento próprio do ovário, além do mesovário, que é uma prega do ligamento largo."
     ],
     [
      "Divide-se em 4 regiões, que no sentido médio-lateral são: uterina, istmo, ampola e infundíbulo.",

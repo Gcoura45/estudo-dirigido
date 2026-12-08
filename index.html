@@ -2753,11 +2753,9 @@ body #app .report .top:not(#_):not(#__){flex-wrap:wrap!important;gap:8px!importa
     const b = store.get("ed-best:" + ed.id); if (!ed.refaz && (b === null || got > b)) store.set("ed-best:" + ed.id, got);
     const erros = order.filter(k => total(ed.qs[k]) && scored(ed.qs[k], S[k]) < total(ed.qs[k])).map(k => ed.qs[k]);
     const pct = max ? Math.round(got / max * 100) : 0;
-    const verdict = pct === 100 ? "Ritmo sinusal perfeito." : pct >= 75 ? "Ritmo estável. Revise o que ficou vermelho." : pct >= 50 ? "Arritmia leve: vale reler os estudos dirigidos." : "Parada! Volte aos estudos dirigidos e tente de novo.";
+    const verdict = pct === 100 ? "Ritmo sinusal perfeito." : pct >= 75 ? "Ritmo estável. Refaça as que errou." : pct >= 50 ? "Arritmia leve: vale reler os estudos dirigidos." : "Parada! Volte aos estudos dirigidos e tente de novo.";
     app.innerHTML = `<section class="report"><span class="eyebrow">Laudo · ${esc(ed.tag)}</span><div class="score">${pct}%</div>
       <p class="verdict">${got} de ${max} pontos. ${verdict}</p>
-      <ol class="list">${order.map(k => { const q = ed.qs[k], t = total(q), g = t ? scored(q, S[k]) : 0;
-        return `<li class="${t && g < t ? "no" : ""}"><span>${q._e ? esc(q._e.tag) + " · " : ""}Questão ${q._n}${q._it ? " · item " + q._it : ""}${t ? ` · ${g}/${t}` : " · dissertativa"}</span>${esc(q._it ? q.items[0][0] : q.q)}</li>`; }).join("")}</ol>
       <div class="top">${erros.length ? `<button class="again" id="redo">Refazer os que errei (${erros.length})</button>` : ""}<button class="again" id="again">Nova rodada</button><button class="back" id="back">← Estudos dirigidos</button></div></section>`;
     const redo = document.getElementById("redo");
     if (redo) redo.onclick = () => { ed = Object.assign({}, ed, { qs: erros, refaz: true }); comecar(`${ed.tag} · Refazendo só as que você errou nesta rodada.`); };
@@ -2844,11 +2842,10 @@ body #app .report .top:not(#_):not(#__){flex-wrap:wrap!important;gap:8px!importa
     function next() { if (picks.length > i) { i++; render(); window.scrollTo({ top: 0 }); } }
     function report() {
       const hits = picks.filter(p => p.ok).length, pct = Math.round(hits / QS.length * 100);
-      const verdict = pct === 100 ? "Ritmo sinusal perfeito." : pct >= 75 ? "Ritmo estável. Revise os vermelhos." : pct >= 50 ? "Arritmia leve: vale reler os estudos dirigidos." : "Parada! Volte aos estudos dirigidos e tente de novo.";
+      const verdict = pct === 100 ? "Ritmo sinusal perfeito." : pct >= 75 ? "Ritmo estável. Refaça as que errou." : pct >= 50 ? "Arritmia leve: vale reler os estudos dirigidos." : "Parada! Volte aos estudos dirigidos e tente de novo.";
       const erros = QS.filter((_, k) => !picks[k].ok);
       app.innerHTML = `<section class="report"><span class="eyebrow">Laudo</span><div class="score">${pct}%</div>
         <p class="verdict">${hits} de ${QS.length} certas. ${verdict}</p>
-        <ol class="list">${QS.map((q, k) => `<li class="${picks[k].ok ? "" : "no"}"><span>${esc(q.s)} · resposta: ${q.a ? "V" : "F"}</span>${esc(q.t)}${!picks[k].ok && q.w ? `<em>${esc(q.w)}</em>` : ""}</li>`).join("")}</ol>
         <div class="top">${erros.length ? `<button class="again" id="redo">Refazer os que errei (${erros.length})</button>` : ""}<button class="again" id="again">Nova rodada</button><button class="back" id="back">← Estudos dirigidos</button></div></section>`;
       const redo = document.getElementById("redo"); if (redo) redo.onclick = () => vfGame(erros);
       document.getElementById("again").onclick = () => vfGame();
